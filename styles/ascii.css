@@ -1,0 +1,55 @@
+/* ------------------------------
+   ASCII ART ANIMÉ (voir scripts/ascii.js)
+------------------------------ */
+
+.ascii-scene {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 14px;
+  padding: 18px 8px;
+  overflow-x: auto;
+  cursor: pointer;
+  border: 1px solid #254b34;
+  background: radial-gradient(ellipse at 50% 40%, #0d1f16 0%, #030a08 75%);
+  box-shadow: inset 0 0 40px #050f0a;
+}
+
+.ascii-art {
+  margin: 0;
+  font: 15px/1.15 "IBM Plex Mono", monospace;
+  white-space: pre;
+  color: #4b6b57;
+  user-select: none;
+}
+
+/* Palette des couleurs utilisables dans g.put / g.text */
+.ac-pink { color: #f3a6c8; }
+.ac-yel  { color: #f6d776; }
+.ac-red  { color: #ee7b7b; }
+.ac-vio  { color: #b9a2f0; }
+.ac-grn  { color: #6fcf8c; }
+.ac-tan  { color: #c9a27a; }
+.ac-tan2 { color: #8a6a4a; }
+.ac-dim  { color: #4b6b57; }
+
+/* Nuances supplémentaires du bouquet */
+.ac-blush { color: #f7c6da; }
+.ac-rose  { color: #e37aa6; }
+.ac-lav   { color: #cdbdf7; }
+.ac-plum  { color: #9a7ad0; }
+.ac-gold  { color: #f2c14e; }
+.ac-cream { color: #f8ecc9; }
+.ac-white { color: #f4fbf6; }
+.ac-leaf  { color: #58b87c; }
+.ac-leaf2 { color: #357a52; }
+
+/* Le bouquet haute résolution a besoin d'une taille de police réduite */
+.ascii-scene[data-ascii="bouquet"] .ascii-art {
+  font-size: clamp(6.5px, 1.55vw, 12px);
+  font-weight: 500;
+  line-height: 1.02;
+}
+
+@media (max-width: 760px) {
+  .ascii-art { font-size: 11px; }
+}

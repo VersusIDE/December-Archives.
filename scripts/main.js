@@ -1,0 +1,50 @@
+(() => {
+  const $=id=>document.getElementById(id);
+  const grid=$("fileGrid"),layer=$("windowLayer"),previewKey="december-preview",openedKey="december-opened";
+  let preview=localStorage.getItem(previewKey)==="1",z=10;
+  const opened=new Set(JSON.parse(localStorage.getItem(openedKey)||"[]"));
+  const today=()=>new Date();
+  const pad=n=>String(n).padStart(2,"0");
+  function dateAllowed(f){if(preview)return true;const now=today(),d=new Date(f.date+"T00:00:00");return now>=d}
+  function fmtDate(s){const d=new Date(s+"T00:00:00");return d.toLocaleDateString("fr-FR",{day:"2-digit",month:"short"}).toUpperCase()}
+  function renderGrid(){
+    grid.innerHTML="";
+    window.ARCHIVE_FILES.forEach(f=>{
+      const b=document.createElement("button"),locked=!dateAllowed(f);
+      b.className="file-icon"+(locked?" locked":"");b.disabled=locked;
+      b.innerHTML=`<span class="file-glyph">${f.glyph}</span><span class="file-name">${f.title}</span><span class="file-date">${locked?"LOCKED":opened.has(f.id)?"✓ READ":fmtDate(f.date)}</span>`;
+      b.title=locked?`Available ${fmtDate(f.date)}`:`Open ${f.title}`;b.addEventListener("click",()=>openFile(f));grid.appendChild(b);
+    });
+    $("dateLabel").textContent=`${opened.size}/24 FILES OPENED`;
+    $("previewButton").innerHTML=`<span>◉</span> PREVIEW: ${preview?"ON":"OFF"}`;
+  }
+  function openWindow(title,content,wide=false){
+    const win=document.createElement("section");win.className="app-window"+(wide?" wide":"");win.style.zIndex=++z;
+    win.innerHTML=`<div class="window-bar"><span>W.I.R.E.D. // ${title}</span><button class="window-close" aria-label="Close window">×</button></div><div class="window-content">${content}</div>`;
+    layer.appendChild(win);win.querySelector(".window-close").onclick=()=>win.remove();
+    win.addEventListener("pointerdown",()=>win.style.zIndex=++z);
+    const bar=win.querySelector(".window-bar");let drag=null;
+    bar.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;const r=win.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};bar.setPointerCapture(e.pointerId)});
+    bar.addEventListener("pointermove",e=>{if(!drag)return;const x=Math.max(0,Math.min(innerWidth-win.offsetWidth,e.clientX-drag.x)),y=Math.max(0,Math.min(innerHeight-80,e.clientY-drag.y));win.style.left=x+"px";win.style.top=y+"px";win.style.transform="none"});
+    bar.addEventListener("pointerup",()=>drag=null);bar.addEventListener("pointercancel",()=>drag=null);
+    return win;
+  }
+  function openFile(f){
+    if(!dateAllowed(f)){toast("FILE LOCKED // WAIT FOR ITS DATE");return}
+    window.ArchiveAudio.sfx("open");window.ArchiveAudio.scene(f.kind);
+    opened.add(f.id);localStorage.setItem(openedKey,JSON.stringify([...opened]));renderGrid();
+    const content=window.ArchiveGames.render(f),win=openWindow(`${pad(f.id)} / ${f.title}`,content,["backrooms","token","cosmos","moon","galaxy","space","earth","orbits","milkyway"].includes(f.kind));
+    window.ArchiveGames.init(win,f);
+  }
+  function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),1800)}
+  function info(){openWindow("ABOUT",`<h2>THE DECEMBER FILES</h2><p>Une archive personnelle, construite comme un vieux bureau connecté au W.I.R.E.D.</p><p>Ouvre un fichier chaque jour. Certains contiennent des mini-jeux, d'autres des souvenirs, des sons ou des messages.</p><p class="micro">PROGRESS IS STORED LOCALLY ON THIS DEVICE.</p>`)}
+  function progress(){const n=opened.size;openWindow("PROGRESS",`<h2>ARCHIVE STATUS</h2><p>${n} / 24 fichiers consultés.</p><div class="progress-track"><span style="width:${n/24*100}%"></span></div><p class="micro">${Math.round(n/24*100)}% COMPLETE</p><button id="resetProgress">RESET LOCAL PROGRESS</button>`).querySelector("#resetProgress").onclick=()=>{opened.clear();localStorage.removeItem(openedKey);renderGrid();layer.lastChild?.remove();toast("LOCAL PROGRESS RESET")}}
+  $("aboutButton").onclick=info;$("progressButton").onclick=progress;
+  $("previewButton").onclick=()=>{preview=!preview;localStorage.setItem(previewKey,preview?"1":"0");renderGrid();toast(preview?"PREVIEW MODE ENABLED":"PREVIEW MODE DISABLED")};
+  $("audioButton").onclick=()=>{window.ArchiveAudio.setEnabled(!window.ArchiveAudio.enabled);toast(window.ArchiveAudio.enabled?"AUDIO ENABLED":"AUDIO DISABLED")};
+  $("enterButton").onclick=()=>$("bootOverlay").classList.add("hidden");
+  function clock(){const d=today();$("clock").textContent=`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`}
+  setInterval(clock,1000);clock();renderGrid();
+  // Keyboard shortcut: Escape closes the topmost open window.
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){const wins=[...layer.querySelectorAll(".app-window")].sort((a,b)=>Number(b.style.zIndex)-Number(a.style.zIndex));wins[0]?.remove()}});
+})();
