@@ -25,7 +25,7 @@
         <p class="eyebrow">PERSONAL ARCHIVE // ACCESS LEVEL: GUEST</p>
         <h1>THE DECEMBER <span>FILES</span></h1>
         <p class="intro">24 files. 24 days. A questionable amount of classified information.</p>
-        <div class="welcome-line"><span>USER:</span> UNKNOWN VISITOR <b>///</b> <span>STATUS:</span> <strong>AWAITING INPUT</strong></div>
+        <div class="welcome-line"><span>USER:</span> <em id="userNameLabel" class="user-name">UNKNOWN VISITOR</em> <b>///</b> <span>STATUS:</span> <strong>AWAITING INPUT</strong></div>
       </div>
       <div class="orbital" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="planet"></div><span>W.I.R.E.D.<br>199X—2026</span></div>
     </section>
@@ -50,10 +50,18 @@
     <div class="boot-overlay" id="bootOverlay">
       <div class="boot-box">
         <div class="boot-mark">W.</div>
-        <p>INITIALIZING DECEMBER ARCHIVE<span class="dots">...</span></p>
-        <div class="boot-track"><span></span></div>
-        <small>PLEASE WAIT / CONNECTION ESTABLISHED</small>
-        <button id="enterButton" class="enter-button">ENTER ARCHIVE</button>
+        <div id="bootInitStep">
+          <p>WELCOME TO THE WIRED<span class="dots">...</span></p>
+          <div class="boot-track"><span></span></div>
+          <small>PLEASE WAIT / CONNECTION ESTABLISHED</small>
+          <button id="enterButton" class="enter-button">ENTER ARCHIVE</button>
+        </div>
+        <form id="bootNameStep" class="boot-name-step hidden">
+          <p>IDENTIFICATION REQUIRED</p>
+          <small>ENTER YOUR FIRST NAME OR NAME</small>
+          <input id="visitorNameInput" class="boot-input" type="text" maxlength="24" placeholder="YOUR NAME..." autocomplete="off">
+          <button type="submit" class="boot-submit">ACCESS ARCHIVE</button>
+        </form>
       </div>
     </div>
   </main>

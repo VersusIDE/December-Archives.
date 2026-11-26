@@ -26,7 +26,7 @@
     // Star-themed artistic direction
     const isStar=STAR_KINDS.has(fileKind);
     if(isStar){document.body.classList.add("star-theme")}
-    win.querySelector(".window-close").onclick=()=>{win.remove();if(isStar){document.body.classList.remove("star-theme")}if(fileKind==="poem"){window.ArchiveAudio.stopTrack()}};
+    win.querySelector(".window-close").onclick=()=>{win.remove();if(isStar){document.body.classList.remove("star-theme")}if(fileKind==="poem"||fileKind==="lovegamble"){window.ArchiveAudio.stopTrack()}};
     win.addEventListener("pointerdown",()=>win.style.zIndex=++z);
     const bar=win.querySelector(".window-bar");let drag=null;
     bar.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;const r=win.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};bar.setPointerCapture(e.pointerId)});
@@ -47,7 +47,29 @@
   $("aboutButton").onclick=info;$("progressButton").onclick=progress;
   $("previewButton").onclick=()=>{preview=!preview;localStorage.setItem(previewKey,preview?"1":"0");renderGrid();toast(preview?"PREVIEW MODE ENABLED":"PREVIEW MODE DISABLED")};
   $("audioButton").onclick=()=>{window.ArchiveAudio.setEnabled(!window.ArchiveAudio.enabled);toast(window.ArchiveAudio.enabled?"AUDIO ENABLED":"AUDIO DISABLED")};
-  $("enterButton").onclick=()=>$("bootOverlay").classList.add("hidden");
+  $("enterButton").onclick=()=>{
+    $("bootInitStep").classList.add("boot-init-hidden");
+    $("bootNameStep").classList.remove("hidden");
+    const saved=localStorage.getItem("december-user")||"";
+    const input=$("visitorNameInput");
+    if(saved)input.value=saved;
+    setTimeout(()=>input.focus(),40);
+  };
+  const savedUser=localStorage.getItem("december-user");
+  if(savedUser)$("userNameLabel").textContent=savedUser.toUpperCase();
+  $("bootNameStep").onsubmit=e=>{
+    e.preventDefault();
+    const raw=$("visitorNameInput").value.trim();
+    if(raw){
+      localStorage.setItem("december-user",raw);
+      $("userNameLabel").textContent=raw.toUpperCase();
+    }else{
+      localStorage.removeItem("december-user");
+      $("userNameLabel").textContent="UNKNOWN VISITOR";
+    }
+    window.ArchiveAudio.sfx("open");
+    $("bootOverlay").classList.add("hidden");
+  };
   function clock(){const d=today();$("clock").textContent=`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`}
   setInterval(clock,1000);clock();renderGrid();
   // Keyboard shortcut: Escape closes the topmost open window.

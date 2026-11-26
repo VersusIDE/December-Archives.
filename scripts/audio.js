@@ -2,7 +2,7 @@
   let ctx=null, master=null, ambientNodes=[], enabled=false, ambientOn=false;
   const $ = (id)=>document.getElementById(id);
   const track=$("archiveTrack");
-  const tracks={moon:"assets/music/fly-me-to-the-moon.mp3",summer:"assets/music/otsukare-summer.mp3",poem:"assets/music/diminished chords are cooler than I thought 0.mp3"};
+  const tracks={moon:"assets/music/fly-me-to-the-moon.mp3",summer:"assets/music/otsukare-summer.mp3",poem:"assets/music/diminished chords are cooler than I thought 0.mp3",lovegamble:"assets/music/Waltz for the Dead Clown.mp3"};
   let activeTrack="";
   function ensure(){
     if(ctx) return;

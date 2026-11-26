@@ -14,7 +14,7 @@ window.ARCHIVE_FILES = [
 {id:13,date:"2026-12-13",title:"ORBITING PLANETS",glyph:"◉",kind:"orbits",subtitle:"A solar system in motion"},
 {id:14,date:"2026-12-14",title:"TEN YEARS",glyph:"10",kind:"tenyears",subtitle:"A note from the archive"},
 {id:15,date:"2026-12-15",title:"ASMR EXPERIMENT",glyph:"≈",kind:"asmr",subtitle:"Please lower your volume"},
-{id:16,date:"2026-12-16",title:"THE UNWRITTEN CHAPTER",glyph:"16",kind:"memory",subtitle:"One match. One shared memory"},
+{id:16,date:"2026-12-16",title:"THE SECOND POEM",glyph:"♠",kind:"lovegamble",subtitle:"A poem from the archive"},
 {id:17,date:"2026-12-17",title:"A QUESTION OF THE UNIVERSE",glyph:"?",kind:"question",subtitle:"No correct answer required"},
 {id:18,date:"2026-12-18",title:"PERSONAL OBSERVATION",glyph:"◎",kind:"compliment",subtitle:"A note that is not classified",body:"Hey, ça fait quelques temps qu'on se parle maintenant ! J'espère que jusque là, le calendrier te plaît. Enfin bref, aujourd'hui, pas d'activité. (j'en profite, c'est plus simple de parler ici. Je voulais juste te dire que t'es vraiment good vibes : et c'est pas un petit compliment. T'as un don pour mettre les gens à l'aise, j'admire ça, vraiment."},
 {id:19,date:"2026-12-19",title:"THE LOST SIGNAL",glyph:"⌁",kind:"signal",subtitle:"Reconstruct the transmission"},

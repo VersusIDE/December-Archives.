@@ -446,25 +446,18 @@
 
 
       // --------------------------------------------------------
-      // SHARED MEMORY
+      // LOVE GAMBLE (poème - jour 16)
       // --------------------------------------------------------
 
-      case "memory":
+      case "lovegamble":
         return wrap(`
-          <p>
-            Une partie de l'archive est consacrée à une activité
-            vidéoludique partagée. Une seule session, mais elle a
-            désormais son propre fichier.
-          </p>
-
-          <p>
-            Il est assez drôle de penser que des souvenirs peuvent
-            commencer par une simple invitation à jouer, puis rester
-            quelque part dans un coin de la mémoire.
-          </p>
+          <div class="poem-container" id="${id}-poem">
+            <h2 class="poem-title">Love Gamble</h2>
+            <div class="poem-body" id="${id}-poem-body"></div>
+          </div>
 
           <p class="micro">
-            FORTNITE // MATCH LOG: SAVED
+            POÈME // FILE 016 // SIGNAL PERSONNEL
           </p>
         `);
 
@@ -731,38 +724,102 @@
 
 
     // ----------------------------------------------------------
-    // LA NUIT DES INCOMPRIS (typewriter poem)
+    // TYPEWRITER POEMS (jour 6 & jour 16)
     // ----------------------------------------------------------
 
     const poemBody = el.querySelector(`#${id}-poem-body`);
 
     if (poemBody) {
 
-      const poemLines = [
-        "Dans l'ombre des mots, où se cache la lumière,",
-        "Le cœur muet soupire en des nuits sans étoiles.",
-        "Sous le poids des silences, il erre, solitaire,",
-        "Dans un monde aveugle où nul ne le dévoile.",
-        "",
-        "Les âmes sourdes dansent, indifférentes,",
-        "Aux cris étouffés d'un cœur qui saigne en silence.",
-        "Leurs yeux ne voient que l'éclat des apparences,",
-        "Ignorant la douleur qui ronge avec constance.",
-        "",
-        "Dans le tumulte des vies, où se perd l'écho,",
-        "Le cœur muet cherche une voix, un émoi.",
-        "Mais les âmes sourdes restent loin de ses égards,",
-        "Prisonnières d'un monde où règnent les bavards.",
-        "",
-        "Oh cœur muet, ton chant reste inaudible,",
-        "Dans cette mer de bruits où se perd l'essentiel.",
-        "Mais garde espoir, car quelque part, invisible,",
-        "Une âme sourde t'écoutera, fidèle."
-      ];
+      const POEMS = {
+        poem: [
+          "Dans l'ombre des mots, où se cache la lumière,",
+          "Le cœur muet soupire en des nuits sans étoiles.",
+          "Sous le poids des silences, il erre, solitaire,",
+          "Dans un monde aveugle où nul ne le dévoile.",
+          "",
+          "Les âmes sourdes dansent, indifférentes,",
+          "Aux cris étouffés d'un cœur qui saigne en silence.",
+          "Leurs yeux ne voient que l'éclat des apparences,",
+          "Ignorant la douleur qui ronge avec constance.",
+          "",
+          "Dans le tumulte des vies, où se perd l'écho,",
+          "Le cœur muet cherche une voix, un émoi.",
+          "Mais les âmes sourdes restent loin de ses égards,",
+          "Prisonnières d'un monde où règnent les bavards.",
+          "",
+          "Oh cœur muet, ton chant reste inaudible,",
+          "Dans cette mer de bruits où se perd l'essentiel.",
+          "Mais garde espoir, car quelque part, invisible,",
+          "Une âme sourde t'écoutera, fidèle."
+        ],
+        lovegamble: [
+          "Without knowing why, I sit;",
+          "I see the table, I see the prize.",
+          "But I can’t confess the flame I lit,",
+          "So I play the fool, and mask my eyes.",
+          "",
+          "The prize is neither held nor seen,",
+          "It hides between the deal and chance.",
+          "A fleeting shape, a shade serene,",
+          "That tempts the hand, yet shuns advance.",
+          "",
+          "The dealer lays a hand for me,",
+          "I take it slow, with trembling care:",
+          "The Heart’s Ace beats uncertainly,",
+          "A Spade King’s shadow lingers there.",
+          "",
+          "I guard them close, I play too tight,",
+          "Afraid to wager what I own.",
+          "I fold at ghosts that haunt the night,",
+          "And lose to doubts I face alone.",
+          "",
+          "The players stare; I sense their eyes,",
+          "Though maybe none are truly near.",
+          "Their silence hums with hidden ties,",
+          "Each whisper stirs imagined fear.",
+          "",
+          "The crowd’s a storm, its gaze a blade,",
+          "A thousand stakes I dare not claim.",
+          "I shrink beneath the weight displayed,",
+          "And fold again, avoiding shame.",
+          "",
+          "Round after round, the same refrain:",
+          "I play it safe, my hand concealed.",
+          "The fragile ace I dare not strain,",
+          "Lies unexposed, its fate unsealed.",
+          "",
+          "And yet; her glance reshapes the game,",
+          "Her movement bends the rules I knew.",
+          "A queen who deals, yet feels the same,",
+          "She governs chance, but hides one too.",
+          "",
+          "The table waits; the chips are still,",
+          "The final deal will not advance.",
+          "I cannot play, I have no skill,",
+          "One trembling card holds my last chance.",
+          "",
+          "So as the night surrenders slow,",
+          "I guard the card my hand regards.",
+          "Unplayed, untouched, it will not show;",
+          "The fragile Ace of Hearts."
+        ]
+      };
+
+      const poemLines = POEMS[file.kind] || [];
+      const winContent = el.closest(".window-content");
 
       let lineIdx = 0;
       let charIdx = 0;
       let currentHtml = "";
+
+      function syncScroll() {
+        if (!winContent) return;
+        const nearBottom = winContent.scrollHeight - winContent.scrollTop - winContent.clientHeight < 60;
+        if (nearBottom) {
+          winContent.scrollTop = winContent.scrollHeight;
+        }
+      }
 
       function typeNextChar() {
         if (!poemBody.isConnected) return;
@@ -774,6 +831,7 @@
         if (line === "") {
           currentHtml += "<br><br>";
           poemBody.innerHTML = currentHtml + '<span class="poem-cursor">▮</span>';
+          syncScroll();
           lineIdx++;
           setTimeout(typeNextChar, 300);
           return;
@@ -790,6 +848,7 @@
           lineIdx++;
           charIdx = 0;
           poemBody.innerHTML = currentHtml + '<span class="poem-cursor">▮</span>';
+          syncScroll();
           setTimeout(typeNextChar, 220);
         }
       }
