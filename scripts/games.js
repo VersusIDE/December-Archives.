@@ -177,22 +177,19 @@
 
 
       // --------------------------------------------------------
-      // COUSCOUS OR TAJINE
+      // LA NUIT DES INCOMPRIS (poème)
       // --------------------------------------------------------
 
-      case "food":
+      case "poem":
         return wrap(`
-          <p>
-            La question originelle. L'archive exige une réponse officielle.
-          </p>
-
-          <div class="choice-row">
-            <button data-food="couscous">COUSCOUS</button>
-            <button data-food="tajine">TAJINE</button>
-            <button data-food="both">REFUSING TO CHOOSE</button>
+          <div class="poem-container" id="${id}-poem">
+            <h2 class="poem-title">La nuit des incompris</h2>
+            <div class="poem-body" id="${id}-poem-body"></div>
           </div>
 
-          <div id="${id}-out"></div>
+          <p class="micro">
+            POÈME // FILE 006 // SIGNAL PERSONNEL
+          </p>
         `);
 
 
@@ -734,24 +731,72 @@
 
 
     // ----------------------------------------------------------
-    // COUSCOUS OR TAJINE
+    // LA NUIT DES INCOMPRIS (typewriter poem)
     // ----------------------------------------------------------
 
-    el.querySelectorAll("[data-food]").forEach((button) => {
+    const poemBody = el.querySelector(`#${id}-poem-body`);
 
-      button.onclick = () => {
+    if (poemBody) {
 
-        const answers = {
-          couscous: "Position enregistrée. Le jury demande toutefois des explications.",
-          tajine: "Position enregistrée. Le jury demande toutefois des explications.",
-          both: "Réponse diplomatique. L'archive respecte cette stratégie."
-        };
+      const poemLines = [
+        "Dans l'ombre des mots, où se cache la lumière,",
+        "Le cœur muet soupire en des nuits sans étoiles.",
+        "Sous le poids des silences, il erre, solitaire,",
+        "Dans un monde aveugle où nul ne le dévoile.",
+        "",
+        "Les âmes sourdes dansent, indifférentes,",
+        "Aux cris étouffés d'un cœur qui saigne en silence.",
+        "Leurs yeux ne voient que l'éclat des apparences,",
+        "Ignorant la douleur qui ronge avec constance.",
+        "",
+        "Dans le tumulte des vies, où se perd l'écho,",
+        "Le cœur muet cherche une voix, un émoi.",
+        "Mais les âmes sourdes restent loin de ses égards,",
+        "Prisonnières d'un monde où règnent les bavards.",
+        "",
+        "Oh cœur muet, ton chant reste inaudible,",
+        "Dans cette mer de bruits où se perd l'essentiel.",
+        "Mais garde espoir, car quelque part, invisible,",
+        "Une âme sourde t'écoutera, fidèle."
+      ];
 
-        out(answers[button.dataset.food]);
+      let lineIdx = 0;
+      let charIdx = 0;
+      let currentHtml = "";
 
-      };
+      function typeNextChar() {
+        if (!poemBody.isConnected) return;
 
-    });
+        if (lineIdx >= poemLines.length) return;
+
+        const line = poemLines[lineIdx];
+
+        if (line === "") {
+          currentHtml += "<br><br>";
+          poemBody.innerHTML = currentHtml + '<span class="poem-cursor">▮</span>';
+          lineIdx++;
+          setTimeout(typeNextChar, 300);
+          return;
+        }
+
+        if (charIdx < line.length) {
+          const ch = line[charIdx];
+          currentHtml += (ch === "<" ? "&lt;" : ch === "&" ? "&amp;" : ch);
+          charIdx++;
+          poemBody.innerHTML = currentHtml + '<span class="poem-cursor">▮</span>';
+          setTimeout(typeNextChar, 38);
+        } else {
+          currentHtml += "<br>";
+          lineIdx++;
+          charIdx = 0;
+          poemBody.innerHTML = currentHtml + '<span class="poem-cursor">▮</span>';
+          setTimeout(typeNextChar, 220);
+        }
+      }
+
+      setTimeout(typeNextChar, 600);
+
+    }
 
 
     // ----------------------------------------------------------

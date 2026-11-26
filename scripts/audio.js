@@ -2,7 +2,7 @@
   let ctx=null, master=null, ambientNodes=[], enabled=false, ambientOn=false;
   const $ = (id)=>document.getElementById(id);
   const track=$("archiveTrack");
-  const tracks={moon:"assets/music/fly-me-to-the-moon.mp3",summer:"assets/music/otsukare-summer.mp3"};
+  const tracks={moon:"assets/music/fly-me-to-the-moon.mp3",summer:"assets/music/otsukare-summer.mp3",poem:"assets/music/diminished chords are cooler than I thought 0.mp3"};
   let activeTrack="";
   function ensure(){
     if(ctx) return;
@@ -62,5 +62,5 @@
     const sounds={click:[720,.07],open:[520,.16],success:[660,.18],error:[155,.22],chime:[880,.5]};
     const [f,d]=sounds[kind]||sounds.click;tone(f,d,"sine",.025);
   }
-  window.ArchiveAudio={setEnabled,scene,sfx,get enabled(){return enabled},get activeTrack(){return activeTrack}};
+  window.ArchiveAudio={setEnabled,scene,stopTrack,sfx,get enabled(){return enabled},get activeTrack(){return activeTrack}};
 })();

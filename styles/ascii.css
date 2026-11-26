@@ -45,7 +45,7 @@
 
 /* Le bouquet haute résolution a besoin d'une taille de police réduite */
 .ascii-scene[data-ascii="bouquet"] .ascii-art {
-  font-size: clamp(6.5px, 1.55vw, 12px);
+  font-size: clamp(6px, min(1.55vw, 1.15dvh), 12px);
   font-weight: 500;
   line-height: 1.02;
 }

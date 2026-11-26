@@ -18,10 +18,15 @@
     $("dateLabel").textContent=`${opened.size}/24 FILES OPENED`;
     $("previewButton").innerHTML=`<span>◉</span> PREVIEW: ${preview?"ON":"OFF"}`;
   }
-  function openWindow(title,content,wide=false){
+  const STAR_KINDS=new Set(["space","galaxy","moon","earth","cosmos","orbits","milkyway"]);
+  function openWindow(title,content,wide=false,fileKind=""){
     const win=document.createElement("section");win.className="app-window"+(wide?" wide":"");win.style.zIndex=++z;
     win.innerHTML=`<div class="window-bar"><span>W.I.R.E.D. // ${title}</span><button class="window-close" aria-label="Close window">×</button></div><div class="window-content">${content}</div>`;
-    layer.appendChild(win);win.querySelector(".window-close").onclick=()=>win.remove();
+    layer.appendChild(win);
+    // Star-themed artistic direction
+    const isStar=STAR_KINDS.has(fileKind);
+    if(isStar){document.body.classList.add("star-theme")}
+    win.querySelector(".window-close").onclick=()=>{win.remove();if(isStar){document.body.classList.remove("star-theme")}if(fileKind==="poem"){window.ArchiveAudio.stopTrack()}};
     win.addEventListener("pointerdown",()=>win.style.zIndex=++z);
     const bar=win.querySelector(".window-bar");let drag=null;
     bar.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;const r=win.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};bar.setPointerCapture(e.pointerId)});
@@ -33,7 +38,7 @@
     if(!dateAllowed(f)){toast("FILE LOCKED // WAIT FOR ITS DATE");return}
     window.ArchiveAudio.sfx("open");window.ArchiveAudio.scene(f.kind);
     opened.add(f.id);localStorage.setItem(openedKey,JSON.stringify([...opened]));renderGrid();
-    const content=window.ArchiveGames.render(f),win=openWindow(`${pad(f.id)} / ${f.title}`,content,["backrooms","token","cosmos","moon","galaxy","space","earth","orbits","milkyway"].includes(f.kind));
+    const content=window.ArchiveGames.render(f),win=openWindow(`${pad(f.id)} / ${f.title}`,content,["backrooms","token","cosmos","moon","galaxy","space","earth","orbits","milkyway"].includes(f.kind),f.kind);
     window.ArchiveGames.init(win,f);
   }
   function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),1800)}
@@ -46,5 +51,7 @@
   function clock(){const d=today();$("clock").textContent=`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`}
   setInterval(clock,1000);clock();renderGrid();
   // Keyboard shortcut: Escape closes the topmost open window.
-  document.addEventListener("keydown",e=>{if(e.key==="Escape"){const wins=[...layer.querySelectorAll(".app-window")].sort((a,b)=>Number(b.style.zIndex)-Number(a.style.zIndex));wins[0]?.remove()}});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){const wins=[...layer.querySelectorAll(".app-window")].sort((a,b)=>Number(b.style.zIndex)-Number(a.style.zIndex));const top=wins[0];if(top){top.remove();if(!layer.querySelector(".app-window")){document.body.classList.remove("star-theme")}if(top.querySelector(".poem-container")){window.ArchiveAudio.stopTrack()}}}});
+  // Enable audio by default on archive enter
+  $("enterButton").addEventListener("click",()=>{setTimeout(()=>{if(!window.ArchiveAudio.enabled){window.ArchiveAudio.setEnabled(true)}},200)},{once:true});
 })();

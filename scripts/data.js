@@ -4,7 +4,7 @@ window.ARCHIVE_FILES = [
 {id:3,date:"2026-12-03",title:"A BOUQUET FOR YOU",glyph:"✿",kind:"bouquet",subtitle:"Grown from a few characters"},
 {id:4,date:"2026-12-04",title:"BACKROOMS.EXE",glyph:"□",kind:"backrooms",subtitle:"A small navigation test"},
 {id:5,date:"2026-12-05",title:"THE FORTNITE TOKEN",glyph:"◈",kind:"token",subtitle:"Find the missing object"},
-{id:6,date:"2026-12-06",title:"COUSCOUS OR TAJINE",glyph:"?",kind:"food",subtitle:"The question that started it"},
+{id:6,date:"2026-12-06",title:"THE FIRST POEM",glyph:"✦",kind:"poem",subtitle:"A poem from the archive"},
 {id:7,date:"2026-12-07",title:"YOUR GALAXY",glyph:"✺",kind:"galaxy",subtitle:"Deep space // M101",image:"assets/images/m101.jpg",body:"Voici M101, une galaxie prise en photo pour la première fois le jour de ta naissance, le 30 décembre 2009 ! Je sais que t'aimes bien l'astronomie, donc je voulais te partager cette petite trouvaille :). M101 est une galaxie qui fait 2 fois la taille de la Voie Lactée, 170 000 années lumières."},
 {id:8,date:"2026-12-08",title:"FLY ME TO THE MOON",glyph:"☾",kind:"moon",subtitle:"A small trip outside the archive"},
 {id:9,date:"2026-12-09",title:"ROTATING EARTH",glyph:"⊕",kind:"earth",subtitle:"A planet turning in sunlight"},
