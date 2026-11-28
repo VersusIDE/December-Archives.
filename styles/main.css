@@ -203,6 +203,7 @@ html,body{margin:0;min-height:100%;background:var(--bg);color:#d2e8d8;font-famil
 }
 
 .companion-widget {
+  flex: 0 0 auto;
   border: 1px solid #234a33;
   background: #040c08;
   padding: 6px;
@@ -219,8 +220,10 @@ html,body{margin:0;min-height:100%;background:var(--bg);color:#d2e8d8;font-famil
 
 .companion-canvas {
   display: block;
-  width: 192px;
-  height: 108px;
+  width: 336px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 112 / 72;
   background: #060f0b;
   border: 1px solid #163322;
   image-rendering: pixelated;
@@ -282,6 +285,12 @@ html,body{margin:0;min-height:100%;background:var(--bg);color:#d2e8d8;font-famil
   border-color: #1e3a6b;
   background: #060e1a;
   color: #7eb4f0;
+}
+
+@media (min-width: 761px) and (max-width: 1020px) {
+  .companion-canvas {
+    width: 252px;
+  }
 }
 
 @media (max-width: 760px) {
