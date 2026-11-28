@@ -1,4 +1,4 @@
-# THE DECEMBER FILES — Version 2
+# The calendar countdown — Version 2
 
 A retro desktop advent calendar built with HTML, CSS and vanilla JavaScript. No build tools or Python server required.
 

@@ -191,3 +191,110 @@ html,body{margin:0;min-height:100%;background:var(--bg);color:#d2e8d8;font-famil
   justify-content: center;
   width: 100%;
 }
+
+/* ------------------------------
+   COMPANIONS PIXEL ART (.welcome)
+------------------------------ */
+.welcome-visuals {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+.companion-widget {
+  border: 1px solid #234a33;
+  background: #040c08;
+  padding: 6px;
+  box-shadow: 0 0 22px rgba(70, 255, 130, 0.08), inset 0 0 14px rgba(8, 22, 14, 0.8);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.companion-widget:hover {
+  border-color: #4b8a61;
+  box-shadow: 0 0 26px rgba(91, 213, 138, 0.16), inset 0 0 14px rgba(8, 22, 14, 0.8);
+}
+
+.companion-canvas {
+  display: block;
+  width: 192px;
+  height: 108px;
+  background: #060f0b;
+  border: 1px solid #163322;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.companion-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 5px;
+  min-height: 18px;
+  font: 9px var(--mono);
+  letter-spacing: 0.14em;
+  color: #71947c;
+}
+
+.companion-nav {
+  display: flex;
+  gap: 4px;
+}
+
+.companion-nav[hidden] {
+  display: none;
+}
+
+.companion-nav button {
+  appearance: none;
+  border: 1px solid #234a33;
+  background: #0a1710;
+  color: #9fc9aa;
+  font: 11px/1 var(--mono);
+  padding: 2px 6px;
+  cursor: pointer;
+}
+
+.companion-nav button:hover {
+  border-color: #5ca777;
+  color: #d9f6e0;
+}
+
+.star-theme .companion-widget {
+  border-color: #1e3a6b;
+  background: #040914;
+  box-shadow: 0 0 22px rgba(94, 166, 232, 0.12), inset 0 0 14px rgba(6, 14, 30, 0.85);
+}
+
+.star-theme .companion-canvas {
+  border-color: #15284a;
+  background: #030812;
+}
+
+.star-theme .companion-hud {
+  color: #6a97bd;
+}
+
+.star-theme .companion-nav button {
+  border-color: #1e3a6b;
+  background: #060e1a;
+  color: #7eb4f0;
+}
+
+@media (max-width: 760px) {
+  .welcome {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .welcome-visuals {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .welcome-visuals .orbital {
+    display: none;
+  }
+}

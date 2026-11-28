@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06100d">
-  <title>THE DECEMBER FILES // W.I.R.E.D.</title>
+  <title>The calendar countdown // W.I.R.E.D.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -16,18 +16,30 @@
   <div class="noise" aria-hidden="true"></div>
   <main class="desktop" id="desktop">
     <header class="topbar">
-      <div class="brand"><span class="signal"></span> W.I.R.E.D. <span class="brand-sub">/ DECEMBER ARCHIVE</span></div>
+      <div class="brand"><span class="signal"></span> W.I.R.E.D. <span class="brand-sub">/ The calendar countdown</span></div>
       <div class="topbar-right"><span id="clock">00:00:00</span><span class="connection"><i></i> CONNECTED</span></div>
     </header>
 
     <section class="welcome">
       <div class="welcome-copy">
         <p class="eyebrow">PERSONAL ARCHIVE // ACCESS LEVEL: GUEST</p>
-        <h1>THE DECEMBER <span>FILES</span></h1>
+        <h1 id="countdownTitle">countdown : <span id="countdownDays">--</span></h1>
         <p class="intro">24 files. 24 days. A questionable amount of classified information.</p>
         <div class="welcome-line"><span>USER:</span> <em id="userNameLabel" class="user-name">UNKNOWN VISITOR</em> <b>///</b> <span>STATUS:</span> <strong>AWAITING INPUT</strong></div>
       </div>
-      <div class="orbital" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="planet"></div><span>W.I.R.E.D.<br>199X—2026</span></div>
+      <div class="welcome-visuals">
+        <div class="companion-widget" id="companionWidget" title="Click to say hi">
+          <canvas class="companion-canvas" id="companionCanvas" width="96" height="54" aria-label="Pixel art daily animation"></canvas>
+          <div class="companion-hud">
+            <span class="companion-day" id="companionDayLabel">WAIT</span>
+            <div class="companion-nav" id="companionNav" hidden>
+              <button type="button" id="companionPrev" aria-label="Previous day animation">‹</button>
+              <button type="button" id="companionNext" aria-label="Next day animation">›</button>
+            </div>
+          </div>
+        </div>
+        <div class="orbital" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="planet"></div><span>W.I.R.E.D.<br>199X—2026</span></div>
+      </div>
     </section>
 
     <section class="desktop-area" aria-label="Desktop files">
@@ -40,7 +52,7 @@
       <button class="dock-button" id="aboutButton"><span>?</span> ABOUT</button>
       <button class="dock-button" id="progressButton"><span>▤</span> PROGRESS</button>
       <button class="dock-button" id="audioButton"><span>♫</span> AUDIO: OFF</button>
-      <button class="dock-button preview-toggle" id="previewButton"><span>◉</span> PREVIEW: OFF</button>
+      <button class="dock-button preview-toggle" id="previewButton" hidden><span>◉</span> PREVIEW: OFF</button>
       <div class="dock-spacer"></div>
       <span class="dock-status"><i></i> ALL SYSTEMS NOMINAL</span>
     </footer>
@@ -71,6 +83,7 @@
   <script src="scripts/audio.js"></script>
   <script src="scripts/ascii.js"></script>
   <script src="scripts/games.js"></script>
+  <script src="scripts/companions.js"></script>
   <script src="scripts/main.js"></script>
   <script src="scripts/scenes.js"></script>
 </body>

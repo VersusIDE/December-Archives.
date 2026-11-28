@@ -1,11 +1,12 @@
 (() => {
   const $=id=>document.getElementById(id);
-  const grid=$("fileGrid"),layer=$("windowLayer"),previewKey="december-preview",openedKey="december-opened";
-  let preview=localStorage.getItem(previewKey)==="1",z=10;
+  const grid=$("fileGrid"),layer=$("windowLayer"),previewKey="december-preview",openedKey="december-opened",userKey="december-user",ADMIN_USER="admin_user";
+  const isAdminUser=()=>localStorage.getItem(userKey)===ADMIN_USER;
+  let preview=isAdminUser()&&localStorage.getItem(previewKey)==="1",z=10;
   const opened=new Set(JSON.parse(localStorage.getItem(openedKey)||"[]"));
   const today=()=>new Date();
   const pad=n=>String(n).padStart(2,"0");
-  function dateAllowed(f){if(preview)return true;const now=today(),d=new Date(f.date+"T00:00:00");return now>=d}
+  function dateAllowed(f){if(preview&&isAdminUser())return true;const now=today(),d=new Date(f.date+"T00:00:00");return now>=d}
   function fmtDate(s){const d=new Date(s+"T00:00:00");return d.toLocaleDateString("fr-FR",{day:"2-digit",month:"short"}).toUpperCase()}
   function renderGrid(){
     grid.innerHTML="";
@@ -16,7 +17,10 @@
       b.title=locked?`Available ${fmtDate(f.date)}`:`Open ${f.title}`;b.addEventListener("click",()=>openFile(f));grid.appendChild(b);
     });
     $("dateLabel").textContent=`${opened.size}/24 FILES OPENED`;
-    $("previewButton").innerHTML=`<span>◉</span> PREVIEW: ${preview?"ON":"OFF"}`;
+    const admin=isAdminUser(),btn=$("previewButton");
+    btn.hidden=!admin;
+    btn.innerHTML=`<span>◉</span> PREVIEW: ${preview&&admin?"ON":"OFF"}`;
+    window.ArchiveCompanions?.refresh();
   }
   const STAR_KINDS=new Set(["space","galaxy","moon","earth","cosmos","orbits","milkyway"]);
   function openWindow(title,content,wide=false,fileKind=""){
@@ -42,35 +46,55 @@
     window.ArchiveGames.init(win,f);
   }
   function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),1800)}
-  function info(){openWindow("ABOUT",`<h2>THE DECEMBER FILES</h2><p>Une archive personnelle, construite comme un vieux bureau connecté au W.I.R.E.D.</p><p>Ouvre un fichier chaque jour. Certains contiennent des mini-jeux, d'autres des souvenirs, des sons ou des messages.</p><p class="micro">PROGRESS IS STORED LOCALLY ON THIS DEVICE.</p>`)}
+  function info(){openWindow("ABOUT",`<h2>The calendar countdown</h2><p>Une archive personnelle, construite comme un vieux bureau connecté au W.I.R.E.D.</p><p>Ouvre un fichier chaque jour. Certains contiennent des mini-jeux, d'autres des souvenirs, des sons ou des messages.</p><p class="micro">PROGRESS IS STORED LOCALLY ON THIS DEVICE.</p>`)}
   function progress(){const n=opened.size;openWindow("PROGRESS",`<h2>ARCHIVE STATUS</h2><p>${n} / 24 fichiers consultés.</p><div class="progress-track"><span style="width:${n/24*100}%"></span></div><p class="micro">${Math.round(n/24*100)}% COMPLETE</p><button id="resetProgress">RESET LOCAL PROGRESS</button>`).querySelector("#resetProgress").onclick=()=>{opened.clear();localStorage.removeItem(openedKey);renderGrid();layer.lastChild?.remove();toast("LOCAL PROGRESS RESET")}}
   $("aboutButton").onclick=info;$("progressButton").onclick=progress;
-  $("previewButton").onclick=()=>{preview=!preview;localStorage.setItem(previewKey,preview?"1":"0");renderGrid();toast(preview?"PREVIEW MODE ENABLED":"PREVIEW MODE DISABLED")};
+  $("previewButton").onclick=()=>{if(!isAdminUser())return;preview=!preview;localStorage.setItem(previewKey,preview?"1":"0");renderGrid();toast(preview?"PREVIEW MODE ENABLED":"PREVIEW MODE DISABLED")};
   $("audioButton").onclick=()=>{window.ArchiveAudio.setEnabled(!window.ArchiveAudio.enabled);toast(window.ArchiveAudio.enabled?"AUDIO ENABLED":"AUDIO DISABLED")};
   $("enterButton").onclick=()=>{
     $("bootInitStep").classList.add("boot-init-hidden");
     $("bootNameStep").classList.remove("hidden");
-    const saved=localStorage.getItem("december-user")||"";
+    const saved=localStorage.getItem(userKey)||"";
     const input=$("visitorNameInput");
     if(saved)input.value=saved;
     setTimeout(()=>input.focus(),40);
   };
-  const savedUser=localStorage.getItem("december-user");
+  const savedUser=localStorage.getItem(userKey);
   if(savedUser)$("userNameLabel").textContent=savedUser.toUpperCase();
   $("bootNameStep").onsubmit=e=>{
     e.preventDefault();
     const raw=$("visitorNameInput").value.trim();
     if(raw){
-      localStorage.setItem("december-user",raw);
+      localStorage.setItem(userKey,raw);
       $("userNameLabel").textContent=raw.toUpperCase();
     }else{
-      localStorage.removeItem("december-user");
+      localStorage.removeItem(userKey);
       $("userNameLabel").textContent="UNKNOWN VISITOR";
     }
+    if(isAdminUser()){
+      preview=localStorage.getItem(previewKey)==="1";
+    }else{
+      preview=false;
+      localStorage.removeItem(previewKey);
+    }
+    renderGrid();
     window.ArchiveAudio.sfx("open");
     $("bootOverlay").classList.add("hidden");
   };
-  function clock(){const d=today();$("clock").textContent=`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`}
+  function getDaysUntilChristmas(now=today()){
+    const startOfToday=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    let christmas=new Date(now.getFullYear(),11,25);
+    if(startOfToday>christmas)christmas=new Date(now.getFullYear()+1,11,25);
+    return Math.round((christmas-startOfToday)/86400000);
+  }
+  function updateCountdown(now=today()){
+    const el=$("countdownDays");
+    if(!el)return;
+    const days=getDaysUntilChristmas(now);
+    const label=`${days} ${days<=1?"jour":"jours"}`;
+    if(el.textContent!==label)el.textContent=label;
+  }
+  function clock(){const d=today();$("clock").textContent=`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;updateCountdown(d)}
   setInterval(clock,1000);clock();renderGrid();
   // Keyboard shortcut: Escape closes the topmost open window.
   document.addEventListener("keydown",e=>{if(e.key==="Escape"){const wins=[...layer.querySelectorAll(".app-window")].sort((a,b)=>Number(b.style.zIndex)-Number(a.style.zIndex));const top=wins[0];if(top){top.remove();if(!layer.querySelector(".app-window")){document.body.classList.remove("star-theme")}if(top.querySelector(".poem-container")){window.ArchiveAudio.stopTrack()}}}});
