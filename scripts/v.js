@@ -1,8 +1,8 @@
 (() => {
   "use strict";
 
-  // V, le gardien de l'archive. Il remplace Pix partout et intervient
-  // dans les fichiers avec une réplique adaptée au jour.
+  // V, le gardien de l'archive. Il intervient dans la visite guidée
+  // et dans les fichiers avec une réplique adaptée au jour.
 
   const LINES = {
     2: "La fusée part sans toi. C'est normal, elle a un planning.",

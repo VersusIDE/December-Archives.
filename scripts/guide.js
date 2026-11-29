@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  // Pix, le gardien de l'archive. Un personnage volontairement très simple
+  // V, le gardien de l'archive. Un personnage volontairement très simple
   // qui accompagne la première visite : il se place à côté de chaque zone et
   // explique le concept, qui il est et comment fonctionne le calendrier.
   // Son apparence suit les CSS du site (.star-theme, .paper-theme).
@@ -12,9 +12,9 @@
   const STEPS = [
     {
       target: ".welcome-copy",
-      name: "PIX // GARDIEN DE L'ARCHIVE",
+      name: "V // GARDIEN DE L'ARCHIVE",
       text:
-        "Salut, moi c'est Pix. Je vis dans cette archive et j'en garde les fichiers. " +
+        "Salut, moi c'est V. Je vis dans cette archive et j'en garde les fichiers. " +
         "Ce site est un calendrier de l'avent personnel : 24 fichiers, comme 24 petites portes, " +
         "à ouvrir du 1er au 24 décembre. Le concept est simple : un vieux bureau connecté, " +
         "des souvenirs, et beaucoup de choses un peu trop classifiées."
@@ -93,7 +93,7 @@
     root.className = "guide";
     root.hidden = true;
     root.innerHTML = `
-      <button type="button" class="guide-actor" aria-label="Revoir la visite guidée de Pix" title="Revoir la visite guidée">
+      <button type="button" class="guide-actor" aria-label="Revoir la visite guidée de V" title="Revoir la visite guidée">
         <span class="guide-antenna" aria-hidden="true"></span>
         <span class="guide-face" aria-hidden="true"><i></i><i></i></span>
       </button>
