@@ -62,7 +62,7 @@ html,body{margin:0;min-height:100%;background:var(--bg);color:#d2e8d8;font-famil
    Active when body has .star-theme
 ===================================================== */
 .star-theme{--bg:#020812;--panel:#07101d;--panel2:#0b162a;--line:#1e3a6b;--green:#7eb4f0;--green2:#a8d1ff;--muted:#5a7ea0;--red:#e17c75}
-.star-theme .desktop{background:radial-gradient(ellipse at 76% 23%,#0a1832 0%,transparent 34%),radial-gradient(ellipse at 16% 76%,#060e20 0%,transparent 40%),#020812}
+.star-theme .desktop{background:radial-gradient(ellipse at 76% 23%,#0a1832 0%,transparent 34%),radial-gradient(ellipse at 16% 76%,#060e20 0%,transparent 40%),transparent}
 .star-theme .scanlines{opacity:.06}
 .star-theme .topbar{border-bottom-color:#152648}
 .star-theme .signal,.star-theme .connection i,.star-theme .dock-status i{background:#5ea6e8;box-shadow:0 0 10px #4b90d4}
@@ -220,10 +220,10 @@ html,body{margin:0;min-height:100%;background:var(--bg);color:#d2e8d8;font-famil
 
 .companion-canvas {
   display: block;
-  width: 336px;
+  width: 384px;
   max-width: 100%;
   height: auto;
-  aspect-ratio: 112 / 72;
+  aspect-ratio: 128 / 80;
   background: #060f0b;
   border: 1px solid #163322;
   image-rendering: pixelated;
@@ -289,7 +289,7 @@ html,body{margin:0;min-height:100%;background:var(--bg);color:#d2e8d8;font-famil
 
 @media (min-width: 761px) and (max-width: 1020px) {
   .companion-canvas {
-    width: 252px;
+    width: 256px;
   }
 }
 

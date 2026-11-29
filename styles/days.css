@@ -1,0 +1,365 @@
+/* =====================================================
+   DAY WIDGETS — files 5, 8, 10, 12, 14, 17, 19, 21, 22, 23
+===================================================== */
+
+/* --- journal lunaire (jour 8) --- */
+.lunar-log {
+  margin: 4px 0 14px;
+  padding: 13px 15px;
+  border: 1px solid #244c36;
+  background: #061009;
+}
+
+.lunar-log .micro {
+  margin: 0 0 8px;
+}
+
+.lunar-log ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 7px;
+}
+
+.lunar-log li {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #a9c6b1;
+}
+
+.moon-phase {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 14px;
+  padding: 12px 16px;
+  border: 1px solid #244c36;
+  background: #040d08;
+}
+
+.moon-phase-disc {
+  flex: 0 0 auto;
+  width: 72px;
+  height: 72px;
+}
+
+.moon-phase-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.moon-phase-copy strong {
+  font: 16px var(--display);
+  letter-spacing: 0.1em;
+  color: #d6ecdd;
+}
+
+.moon-phase-copy span {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: #71947c;
+}
+
+/* --- ciel personnel (jour 10) --- */
+.starfield {
+  height: 200px;
+}
+
+/* --- bougies (jour 14) --- */
+.window-content .candles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px 0 10px;
+}
+
+.window-content .candle {
+  position: relative;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 62px;
+  padding: 0;
+  border: 1px solid #3f7554;
+  border-radius: 3px;
+  background: #08140d;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.window-content .candle i {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  width: 6px;
+  height: 22px;
+  margin-left: -3px;
+  background: linear-gradient(#5b7a64, #33493b);
+  transition: background 0.25s;
+}
+
+.window-content .candle::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  width: 9px;
+  height: 15px;
+  margin-left: -4.5px;
+  border-radius: 50% 50% 42% 42%;
+  background: radial-gradient(circle at 50% 70%, #fff6d0, #ffb347 58%, rgba(255, 140, 60, 0) 72%);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.window-content .candle.lit {
+  border-color: #b98a4e;
+  box-shadow: 0 0 18px rgba(255, 170, 80, 0.35);
+}
+
+.window-content .candle.lit i {
+  background: linear-gradient(#fff1c4, #e8b56c);
+}
+
+.window-content .candle.lit::before {
+  opacity: 1;
+  transform: scale(1);
+  animation: candleFlicker 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes candleFlicker {
+  to {
+    transform: scale(0.84) translateY(-1px);
+    opacity: 0.86;
+  }
+}
+
+.ten-stamp {
+  display: inline-block;
+  margin: 14px 0 4px;
+  padding: 8px 20px;
+  border: 3px double #a8352a;
+  color: #e6a8a2;
+  font: 24px var(--display);
+  letter-spacing: 0.24em;
+  transform: rotate(-4deg);
+}
+
+/* --- transmission fragmentée (jour 19) --- */
+.cipher-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 54px;
+  margin: 10px 0 4px;
+  padding: 12px;
+  border: 1px dashed #3f7554;
+  background: #061009;
+}
+
+.cipher-empty {
+  color: #4c6a56;
+  font-size: 12px;
+}
+
+.cipher-chip {
+  padding: 4px 9px;
+  border: 1px solid #6db387;
+  background: #0d2417;
+  color: #c9f0d2;
+  font-size: 12px;
+}
+
+.window-content button[data-frag] {
+  flex: 1 1 130px;
+}
+
+.window-content button[data-frag][data-used="1"] {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.window-content button[data-cipher-reset] {
+  font-size: 10px;
+}
+
+/* --- souvenirs (jour 21) --- */
+.memory-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.memory-form input {
+  flex: 1 1 180px;
+  min-width: 180px;
+  margin: 0;
+}
+
+.memory-board {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 4px;
+}
+
+.memory-card {
+  position: relative;
+  padding: 12px 14px 10px;
+  border: 1px solid #2c5a3f;
+  background: #07130d;
+  transform: rotate(-0.6deg);
+}
+
+.memory-card:nth-child(even) {
+  transform: rotate(0.7deg);
+  background: #08160f;
+}
+
+.memory-card::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  width: 44px;
+  height: 12px;
+  margin-left: -22px;
+  border: 1px solid rgba(140, 200, 160, 0.2);
+  background: rgba(120, 180, 140, 0.22);
+}
+
+.memory-card p {
+  margin: 0 0 6px;
+}
+
+.memory-card small {
+  font: 9px var(--mono);
+  letter-spacing: 0.16em;
+  color: #63816d;
+}
+
+/* --- coordonnées (jour 22) --- */
+.coordinate-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 10px 0 6px;
+  padding: 14px;
+  border: 1px solid #2c5a3f;
+  background: #061009;
+}
+
+.coordinate-map {
+  position: relative;
+  min-height: 132px;
+  overflow: hidden;
+  border: 1px solid #234a33;
+  background:
+    repeating-linear-gradient(to right, rgba(120, 180, 140, 0.12) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(to bottom, rgba(120, 180, 140, 0.12) 0 1px, transparent 1px 22px),
+    #050f09;
+}
+
+.coord-route {
+  position: absolute;
+  left: 14%;
+  top: 32%;
+  width: 60%;
+  height: 1px;
+  border-top: 2px dashed #7fb694;
+  transform: rotate(14deg);
+}
+
+.coord-route::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: -5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7fb694;
+  box-shadow: 0 0 10px #7fb694;
+}
+
+.coord-pin {
+  position: absolute;
+  right: 22%;
+  top: 30%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50% 50% 50% 0;
+  background: #e17c75;
+  box-shadow: 0 0 12px rgba(225, 124, 117, 0.7);
+  transform: rotate(-45deg);
+}
+
+.coordinate-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.coord-label {
+  font: 9px var(--mono);
+  letter-spacing: 0.18em;
+  color: #71947c;
+}
+
+.coordinate-copy strong {
+  font: 13px var(--display);
+  letter-spacing: 0.08em;
+  color: #c9f0d2;
+}
+
+.coordinate-copy span:not(.coord-label):not(.stamp) {
+  font-size: 12px;
+  color: #a9c6b1;
+}
+
+.stamp {
+  display: inline-block;
+  width: max-content;
+  margin-top: 8px;
+  padding: 6px 9px;
+  border: 2px solid #b5483f;
+  color: #e2a49c;
+  font: 9px var(--mono);
+  letter-spacing: 0.16em;
+  text-align: center;
+  transform: rotate(-2deg);
+}
+
+/* --- vérification finale (jour 23) --- */
+.verify-row {
+  display: grid;
+  gap: 5px;
+  margin: 12px 0;
+}
+
+.verify-row label {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #8fb09a;
+}
+
+.verify-row input.ok {
+  border-color: #7fe0a1;
+}
+
+.verify-row input.bad {
+  border-color: #e17c75;
+}
+
+@media (max-width: 640px) {
+  .coordinate-card {
+    grid-template-columns: 1fr;
+  }
+
+  .moon-phase {
+    gap: 12px;
+  }
+}

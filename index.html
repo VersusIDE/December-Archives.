@@ -7,13 +7,16 @@
   <title>The calendar countdown // W.I.R.E.D.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Share+Tech+Mono&family=Caveat:wght@500;600&family=Patrick+Hand&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/main.css">
   <link rel="stylesheet" href="styles/ascii.css">
+  <link rel="stylesheet" href="styles/days.css">
+  <link rel="stylesheet" href="styles/paper.css">
 </head>
 <body>
   <div class="scanlines" aria-hidden="true"></div>
   <div class="noise" aria-hidden="true"></div>
+  <canvas class="star-canvas" id="starCanvas" aria-hidden="true"></canvas>
   <main class="desktop" id="desktop">
     <header class="topbar">
       <div class="brand"><span class="signal"></span> W.I.R.E.D. <span class="brand-sub">/ The calendar countdown</span></div>
@@ -29,7 +32,7 @@
       </div>
       <div class="welcome-visuals">
         <div class="companion-widget" id="companionWidget" title="Click to say hi">
-          <canvas class="companion-canvas" id="companionCanvas" width="112" height="72" aria-label="Daily animation"></canvas>
+          <canvas class="companion-canvas" id="companionCanvas" width="128" height="80" aria-label="Daily animation"></canvas>
           <div class="companion-hud">
             <span class="companion-day" id="companionDayLabel">WAIT</span>
             <div class="companion-nav" id="companionNav" hidden>
@@ -84,6 +87,9 @@
   <script src="scripts/ascii.js"></script>
   <script src="scripts/games.js"></script>
   <script src="scripts/companions.js"></script>
+  <script src="scripts/starfield.js"></script>
+  <script src="scripts/paper.js"></script>
+  <script src="scripts/envelope.js"></script>
   <script src="scripts/main.js"></script>
   <script src="scripts/scenes.js"></script>
 </body>

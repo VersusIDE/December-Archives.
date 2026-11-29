@@ -2,7 +2,8 @@
   const $=id=>document.getElementById(id);
   const grid=$("fileGrid"),layer=$("windowLayer"),previewKey="december-preview",openedKey="december-opened",userKey="december-user",ADMIN_USER="admin_user";
   const isAdminUser=()=>localStorage.getItem(userKey)===ADMIN_USER;
-  let preview=isAdminUser()&&localStorage.getItem(previewKey)==="1",z=10;
+  let preview=isAdminUser()&&localStorage.getItem(previewKey)==="1",z=10,starWindows=0;
+  function syncStarTheme(){document.body.classList.toggle("star-theme",starWindows>0);window.ArchiveStars?.sync?.()}
   const opened=new Set(JSON.parse(localStorage.getItem(openedKey)||"[]"));
   const today=()=>new Date();
   const pad=n=>String(n).padStart(2,"0");
@@ -27,10 +28,11 @@
     const win=document.createElement("section");win.className="app-window"+(wide?" wide":"");win.style.zIndex=++z;
     win.innerHTML=`<div class="window-bar"><span>W.I.R.E.D. // ${title}</span><button class="window-close" aria-label="Close window">×</button></div><div class="window-content">${content}</div>`;
     layer.appendChild(win);
-    // Star-themed artistic direction
+    // Star-themed artistic direction (ref-counted: closing one star window
+    // must not remove the theme while another one is still open).
     const isStar=STAR_KINDS.has(fileKind);
-    if(isStar){document.body.classList.add("star-theme")}
-    win.querySelector(".window-close").onclick=()=>{win.remove();if(isStar){document.body.classList.remove("star-theme")}if(fileKind==="poem"||fileKind==="lovegamble"){window.ArchiveAudio.stopTrack()}};
+    if(isStar){win.dataset.star="1";starWindows++;syncStarTheme()}
+    win.querySelector(".window-close").onclick=()=>{if(win.dataset.star){win.dataset.star="";starWindows=Math.max(0,starWindows-1);syncStarTheme()}win.remove();if(fileKind==="poem"||fileKind==="lovegamble"){window.ArchiveAudio.stopTrack()}};
     win.addEventListener("pointerdown",()=>win.style.zIndex=++z);
     const bar=win.querySelector(".window-bar");let drag=null;
     bar.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;const r=win.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};bar.setPointerCapture(e.pointerId)});
@@ -38,8 +40,41 @@
     bar.addEventListener("pointerup",()=>drag=null);bar.addEventListener("pointercancel",()=>drag=null);
     return win;
   }
+  let countdownLocked=false,lastFileRunning=false;
+  function animateCountdownToZero(done){
+    const el=$("countdownDays"),title=$("countdownTitle");
+    countdownLocked=true;
+    if(!el){done&&done();return}
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent="0 jour";done&&done();return}
+    el.textContent="1 jour";
+    el.classList.remove("countdown-done","countdown-final");
+    el.classList.add("countdown-roll");
+    title?.classList.add("countdown-pulse");
+    window.ArchiveAudio?.sfx?.("click");
+    setTimeout(()=>{el.textContent="0 jour";el.classList.remove("countdown-roll");el.classList.add("countdown-final");window.ArchiveAudio?.sfx?.("chime")},900);
+    setTimeout(()=>title?.classList.remove("countdown-pulse"),1700);
+    setTimeout(()=>{el.classList.remove("countdown-final");el.classList.add("countdown-done");done&&done()},2100);
+  }
+  function revealLastFile(f){
+    lastFileRunning=true;
+    animateCountdownToZero(()=>{
+      window.ArchivePaper.ritual(()=>{
+        const content=window.ArchiveGames.render(f);
+        const win=openWindow(`${pad(f.id)} / ${f.title}`,content,false,f.kind);
+        opened.add(f.id);localStorage.setItem(openedKey,JSON.stringify([...opened]));renderGrid();
+        window.ArchiveGames.init(win,f);
+        window.ArchiveEnvelope.open(()=>{lastFileRunning=false});
+      });
+    });
+  }
   function openFile(f){
     if(!dateAllowed(f)){toast("FILE LOCKED // WAIT FOR ITS DATE");return}
+    if(f.id===24){
+      if(lastFileRunning)return;
+      window.ArchiveAudio.sfx("open");window.ArchiveAudio.scene(f.kind);
+      revealLastFile(f);
+      return;
+    }
     window.ArchiveAudio.sfx("open");window.ArchiveAudio.scene(f.kind);
     opened.add(f.id);localStorage.setItem(openedKey,JSON.stringify([...opened]));renderGrid();
     const content=window.ArchiveGames.render(f),win=openWindow(`${pad(f.id)} / ${f.title}`,content,["backrooms","token","cosmos","moon","galaxy","space","earth","orbits","milkyway"].includes(f.kind),f.kind);
@@ -47,7 +82,7 @@
   }
   function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),1800)}
   function info(){openWindow("ABOUT",`<h2>The calendar countdown</h2><p>Une archive personnelle, construite comme un vieux bureau connecté au W.I.R.E.D.</p><p>Ouvre un fichier chaque jour. Certains contiennent des mini-jeux, d'autres des souvenirs, des sons ou des messages.</p><p class="micro">PROGRESS IS STORED LOCALLY ON THIS DEVICE.</p>`)}
-  function progress(){const n=opened.size;openWindow("PROGRESS",`<h2>ARCHIVE STATUS</h2><p>${n} / 24 fichiers consultés.</p><div class="progress-track"><span style="width:${n/24*100}%"></span></div><p class="micro">${Math.round(n/24*100)}% COMPLETE</p><button id="resetProgress">RESET LOCAL PROGRESS</button>`).querySelector("#resetProgress").onclick=()=>{opened.clear();localStorage.removeItem(openedKey);renderGrid();layer.lastChild?.remove();toast("LOCAL PROGRESS RESET")}}
+  function progress(){const n=opened.size;openWindow("PROGRESS",`<h2>ARCHIVE STATUS</h2><p>${n} / 24 fichiers consultés.</p><div class="progress-track"><span style="width:${n/24*100}%"></span></div><p class="micro">${Math.round(n/24*100)}% COMPLETE</p><button id="resetProgress">RESET LOCAL PROGRESS</button>`).querySelector("#resetProgress").onclick=()=>{opened.clear();localStorage.removeItem(openedKey);renderGrid();layer.lastChild?.remove();if(isAdminUser()){window.ArchivePaper?.reset?.();toast("PREVIEW RESET // BASE DIRECTION RESTORED")}else{toast("LOCAL PROGRESS RESET")}}}
   $("aboutButton").onclick=info;$("progressButton").onclick=progress;
   $("previewButton").onclick=()=>{if(!isAdminUser())return;preview=!preview;localStorage.setItem(previewKey,preview?"1":"0");renderGrid();toast(preview?"PREVIEW MODE ENABLED":"PREVIEW MODE DISABLED")};
   $("audioButton").onclick=()=>{window.ArchiveAudio.setEnabled(!window.ArchiveAudio.enabled);toast(window.ArchiveAudio.enabled?"AUDIO ENABLED":"AUDIO DISABLED")};
@@ -89,15 +124,15 @@
   }
   function updateCountdown(now=today()){
     const el=$("countdownDays");
-    if(!el)return;
-    const days=getDaysUntilChristmas(now);
+    if(!el||countdownLocked)return;
+    const days=opened.has(24)?0:getDaysUntilChristmas(now);
     const label=`${days} ${days<=1?"jour":"jours"}`;
     if(el.textContent!==label)el.textContent=label;
   }
   function clock(){const d=today();$("clock").textContent=`${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;updateCountdown(d)}
   setInterval(clock,1000);clock();renderGrid();
   // Keyboard shortcut: Escape closes the topmost open window.
-  document.addEventListener("keydown",e=>{if(e.key==="Escape"){const wins=[...layer.querySelectorAll(".app-window")].sort((a,b)=>Number(b.style.zIndex)-Number(a.style.zIndex));const top=wins[0];if(top){top.remove();if(!layer.querySelector(".app-window")){document.body.classList.remove("star-theme")}if(top.querySelector(".poem-container")){window.ArchiveAudio.stopTrack()}}}});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){const wins=[...layer.querySelectorAll(".app-window")].sort((a,b)=>Number(b.style.zIndex)-Number(a.style.zIndex));const top=wins[0];if(top){if(top.dataset.star){top.dataset.star="";starWindows=Math.max(0,starWindows-1);syncStarTheme()}top.remove();if(top.querySelector(".poem-container")){window.ArchiveAudio.stopTrack()}}}});
   // Enable audio by default on archive enter
   $("enterButton").addEventListener("click",()=>{setTimeout(()=>{if(!window.ArchiveAudio.enabled){window.ArchiveAudio.setEnabled(true)}},200)},{once:true});
 })();

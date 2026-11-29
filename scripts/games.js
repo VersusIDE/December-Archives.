@@ -154,11 +154,7 @@
 
       case "token":
         return wrap(`
-          <p>
-            Le jeton a été aperçu dans cette zone.
-            Clique dessus lorsqu'il apparaît.
-            Il se déplace après chaque tentative.
-          </p>
+          <p>${esc(f.body)}</p>
 
           <canvas
             class="game-canvas"
@@ -168,11 +164,15 @@
           ></canvas>
 
           <div class="game-hud">
-            <span id="${id}-count">SEARCHES: 0</span>
-            <span>OBJECT: UNKNOWN TOKEN</span>
+            <span id="${id}-count">ESSAIS: 0</span>
+            <span id="${id}-state">JETON: NON RÉCUPÉRÉ</span>
           </div>
 
           <div id="${id}-out"></div>
+
+          <p class="micro">
+            CARGAISON // FILE 005 // IL SE DÉPLACE APRÈS CHAQUE ESSAI
+          </p>
         `);
 
 
@@ -230,15 +230,28 @@
             id="${id}-scene"
           ></div>
 
-          <p>
-            Somewhere, someone is looking at the same moon.
-            No matter who looked at it: The Moon always showed
-            only one side to humankind.
-          </p>
+          <div class="lunar-log">
+            <p class="micro">JOURNAL LUNAIRE // ENTRÉE 008</p>
+            <ul>
+              <li>Quelque part, quelqu'un regarde exactement la même lune.</li>
+              <li>Elle ne montre qu'une seule face à l'humanité depuis toujours, et personne ne s'en lasse.</li>
+              <li>Alors on peut bien s'arrêter un peu. Juste un peu.</li>
+            </ul>
+          </div>
 
-          <p>
-            Let's rest a bit now, should we?
-          </p>
+          <div class="moon-phase">
+            <canvas
+              class="moon-phase-disc"
+              id="${id}-phase"
+              width="72"
+              height="72"
+              aria-label="Phase de la lune aujourd'hui"
+            ></canvas>
+            <div class="moon-phase-copy">
+              <strong id="${id}-phase-name">CALCUL…</strong>
+              <span id="${id}-phase-detail">PHASE LUNAIRE DU JOUR</span>
+            </div>
+          </div>
 
           <div class="micro">
             TRANSMISSION // LUNAR FREQUENCY
@@ -306,17 +319,18 @@
         return wrap(`
           <div class="starfield" id="${id}-stars"></div>
 
-          <p>
-            Si l'univers est immense, cela ne rend pas les petites
-            choses insignifiantes. Ça leur donne simplement un contexte
-            vertigineux. C'est ordinaire d'admirer le beau, mais c'est
-            beau d'admirer l'ordinaire. Profites de toutes les petites
-            choses du quotidien.
-          </p>
+          <div class="game-hud">
+            <span id="${id}-count">ÉTOILES: 0</span>
+            <span>CONSTELLATION: PERSONNELLE</span>
+          </div>
+
+          <p>${esc(f.body)}</p>
 
           <p class="micro">
-            CLIQUE SUR LE CIEL POUR AJOUTER UNE ÉTOILE.
+            CLIQUE SUR LE CIEL POUR AJOUTER UNE ÉTOILE. ELLE RESTE EN MÉMOIRE.
           </p>
+
+          <div id="${id}-out"></div>
         `);
 
 
@@ -354,17 +368,22 @@
 
       case "aura":
         return wrap(`
-          <p>
-            RAPPORT : manifestation d'aura non autorisée pendant
-            une battle d'aura en blocus. Niveau de menace :
-            dramatiquement disproportionné.
-          </p>
+          <p>${esc(f.body)}</p>
+
+          <div class="game-hud">
+            <span id="${id}-level">NIVEAU: LATENT</span>
+            <span id="${id}-hits">ACTIVATIONS: 0/3</span>
+          </div>
 
           <button data-aura>
             ACTIVATE AURA
           </button>
 
           <div id="${id}-out"></div>
+
+          <p class="micro">
+            RAPPORT // FILE 012 // TÉMOINS: CONFUS
+          </p>
         `);
 
 
@@ -401,22 +420,24 @@
 
       case "tenyears":
         return wrap(`
-          <p>
-            Dix ans de guitare, ce n'est pas rien.
-            Il y a quelque chose de particulier dans le fait
-            de garder une pratique aussi longtemps :
-            c'est un niveau de dévotion et de passion que j'admire.
-            Faudra me faire écouter un jour hein ?
-          </p>
+          <p>${esc(f.body)}</p>
 
-          <p>
-            J'espère que tu trouveras un jour une guitare électrique
-            qui te donnera immédiatement envie de la prendre en main.
-          </p>
+          <div class="candles" id="${id}-candles" aria-label="Dix bougies">
+            ${Array.from({ length: 10 }, (_, i) => `
+              <button
+                type="button"
+                class="candle"
+                data-candle="${i}"
+                aria-label="Allumer la bougie ${i + 1}"
+              ><i></i></button>
+            `).join("")}
+          </div>
 
           <p class="micro">
-            NOTE PERSONNELLE // FILE 014
+            DIX BOUGIES // CLIQUE POUR LES ALLUMER
           </p>
+
+          <div id="${id}-out"></div>
         `);
 
 
@@ -468,11 +489,7 @@
 
       case "question":
         return wrap(`
-          <p>
-            Si tu pouvais poser une seule question à l'univers
-            et obtenir une réponse parfaitement honnête,
-            laquelle choisirais-tu ?
-          </p>
+          <p>${esc(f.body)}</p>
 
           <textarea
             id="${id}-answer"
@@ -480,13 +497,13 @@
           ></textarea>
 
           <button data-save-question>
-            ENREGISTRER LOCALEMENT
+            POSER LA QUESTION
           </button>
 
           <div id="${id}-out"></div>
 
           <p class="micro">
-            La réponse reste dans ce navigateur.
+            La question et sa réponse restent dans ce navigateur.
           </p>
         `);
 
@@ -500,7 +517,7 @@
           <p>${esc(f.body)}</p>
 
           <p class="micro">
-            PERSONAL NOTE // EDIT THIS TEXT IN scripts/data.js
+            NOTE PERSONNELLE // FILE 018
           </p>
         `);
 
@@ -511,28 +528,31 @@
 
       case "signal":
         return wrap(`
-          <p>
-            Message fragmenté détecté :
-            <strong style="color:#a9efbd; letter-spacing:.35em">
-              W _ R _ D
-            </strong>
-          </p>
+          <p>${esc(f.body)}</p>
 
-          <p>
-            Reconstitue le nom du réseau.
-          </p>
+          <div class="cipher-line" id="${id}-line">
+            <span class="cipher-empty">…</span>
+          </div>
 
-          <input
-            id="${id}-input"
-            maxlength="12"
-            placeholder="ENTER SIGNAL"
-          >
+          <div class="choice-row" id="${id}-frags">
+            ${["IL ATTENDAIT", "LE SIGNAL", "N'EST PAS PERDU"]
+              .map((fragment) => `
+                <button type="button" data-frag="${esc(fragment)}">
+                  ${esc(fragment)}
+                </button>
+              `)
+              .join("")}
+          </div>
 
-          <button data-signal>
-            DECODE
+          <button type="button" data-cipher-reset>
+            RECOMMENCER
           </button>
 
           <div id="${id}-out"></div>
+
+          <p class="micro">
+            TROIS FRAGMENTS // REMETS-LES DANS L'ORDRE
+          </p>
         `);
 
 
@@ -569,19 +589,29 @@
 
       case "newmemory":
         return wrap(`
-          <p>
-            Une archive n'est jamais vraiment terminée.
-            On peut toujours y ajouter une image, une phrase,
-            une chanson ou un moment qui n'existait pas encore hier.
-          </p>
+          <p>${esc(f.body)}</p>
 
-          <p>
-            Peut-être que le plus intéressant n'est pas ce qui est
-            déjà enregistré, mais ce qu'il reste à découvrir.
-          </p>
+          <div class="memory-form">
+            <input
+              id="${id}-input"
+              maxlength="120"
+              placeholder="Un souvenir, une phrase, un moment…"
+            >
+            <button type="button" data-add-memory>
+              ÉPINGLER
+            </button>
+          </div>
+
+          <div
+            class="memory-board"
+            id="${id}-board"
+            aria-live="polite"
+          ></div>
+
+          <div id="${id}-out"></div>
 
           <p class="micro">
-            NEW DATA MAY BE ADDED.
+            NEW DATA // STOCKÉE DANS CE NAVIGATEUR
           </p>
         `);
 
@@ -592,21 +622,25 @@
 
       case "coordinates":
         return wrap(`
-          <p>
-            Une destination a été repérée.
-            Le signal est faible, mais les données sont assez claires :
-          </p>
+          <p>${esc(f.body)}</p>
 
-          <div
-            class="result"
-            style="text-align:center; font-size:20px; letter-spacing:.2em"
-          >
-            ICE / SKATES / DECEMBER
+          <div class="coordinate-card">
+            <div class="coordinate-map" aria-hidden="true">
+              <span class="coord-route"></span>
+              <span class="coord-pin"></span>
+            </div>
+
+            <div class="coordinate-copy">
+              <span class="coord-label">DESTINATION</span>
+              <strong>ICE / SKATES / DECEMBER</strong>
+              <span class="coord-label">STATUT</span>
+              <span>Sortie en préparation</span>
+              <span class="stamp">EN ATTENTE DE CONFIRMATION</span>
+            </div>
           </div>
 
-          <p>
-            Ce fichier ne donne pas encore l'heure.
-            Il confirme seulement qu'une sortie est en cours de préparation.
+          <p class="micro">
+            COORDONNÉES PARTIELLES // L'HEURE N'EST PAS ENCORE FIXÉE
           </p>
         `);
 
@@ -619,18 +653,25 @@
         return wrap(`
           <p>
             Dernière vérification avant l'ouverture du fichier final.
+            Trois réponses, et le coffre s'ouvre.
           </p>
 
-          <p>
-            Indice : le nom du réseau qui relie tous les fichiers.
-          </p>
+          <div class="verify-row">
+            <label for="${id}-q1">01. Quel objet a permis de sortir du couloir ?</label>
+            <input id="${id}-q1" data-q="pull" placeholder="TA RÉPONSE" autocomplete="off">
+          </div>
 
-          <input
-            id="${id}-input"
-            placeholder="ACCESS CODE"
-          >
+          <div class="verify-row">
+            <label for="${id}-q2">02. Quelle galaxie a été photographiée le jour de ta naissance ?</label>
+            <input id="${id}-q2" data-q="m101" placeholder="TA RÉPONSE" autocomplete="off">
+          </div>
 
-          <button data-final>
+          <div class="verify-row">
+            <label for="${id}-q3">03. Quel réseau relie tous les fichiers ?</label>
+            <input id="${id}-q3" data-q="wired" placeholder="TA RÉPONSE" autocomplete="off">
+          </div>
+
+          <button type="button" data-final>
             VERIFY
           </button>
 
@@ -644,22 +685,39 @@
 
       case "invitation":
         return wrap(`
-          <div class="pixel-scene">
-            <div class="moon"></div>
+          <div class="paper-sheet">
+            <span class="paper-tape paper-tape-a" aria-hidden="true"></span>
+            <span class="paper-tape paper-tape-b" aria-hidden="true"></span>
+
+            <p class="paper-eyebrow">DOSSIER 024 // DERNIÈRE PAGE</p>
+
+            <h2 class="paper-title">
+              Ça te dirait qu'on aille à la patinoire ensemble ?
+            </h2>
 
             <p>
               Bon, après toutes ces archives,
               je pense qu'il serait temps d'en créer une nouvelle.
             </p>
 
-            <h2>
-              Ça te dirait qu'on aille à la patinoire ensemble ?
-            </h2>
-
             <p>
               Promis, ce dossier ne contient aucun piège.
               Enfin, normalement.
             </p>
+
+            <div class="paper-doodles" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="42" height="42">
+                <path d="M20 32c-7-7-14-4-14 3 0 6 8 10 14 14 6-4 14-8 14-14 0-7-7-10-14-3Z" fill="none" stroke="#b5483f" stroke-width="2.2" stroke-linejoin="round"/>
+              </svg>
+              <svg viewBox="0 0 40 40" width="42" height="42">
+                <path d="M20 4l4 11 12 1-9 8 3 12-10-7-10 7 3-12-9-8 12-1Z" fill="none" stroke="#6b5f4d" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+              <svg viewBox="0 0 40 40" width="42" height="42">
+                <path d="M26 6a14 14 0 1 0 0 28 11 11 0 0 1 0-28Z" fill="none" stroke="#6b5f4d" stroke-width="2"/>
+              </svg>
+            </div>
+
+            <p class="paper-sign">fin de l'archive // début de quelque chose</p>
           </div>
 
           <p class="micro">
@@ -881,32 +939,69 @@
 
     if (starfield) {
 
-      for (let i = 0; i < 32; i++) {
+      const counter = document.getElementById(`${id}-count`);
+      const STAR_KEY = "december-cosmos-stars";
+      const HINT_KEY = "december-cosmos-hint";
+      let stars = [];
 
-        const star = document.createElement("i");
-
-        star.style.left = Math.random() * 98 + "%";
-        star.style.top = Math.random() * 95 + "%";
-        star.style.animationDelay = Math.random() * 2 + "s";
-
-        starfield.appendChild(star);
-
+      try {
+        stars = JSON.parse(localStorage.getItem(STAR_KEY) || "[]");
+      } catch (error) {
+        stars = [];
       }
 
+      if (!Array.isArray(stars)) {
+        stars = [];
+      }
+
+      const paint = (left, top) => {
+        const dot = document.createElement("i");
+        dot.style.left = left + "%";
+        dot.style.top = top + "%";
+        dot.style.animationDelay = Math.random() * 2 + "s";
+        starfield.appendChild(dot);
+      };
+
+      const save = () => {
+        try {
+          localStorage.setItem(STAR_KEY, JSON.stringify(stars.slice(-120)));
+        } catch (error) {
+          /* the sky stays for this visit only */
+        }
+      };
+
+      const syncStats = () => {
+        if (counter) {
+          counter.textContent = `ÉTOILES: ${stars.length}`;
+        }
+
+        if (stars.length >= 10 && !localStorage.getItem(HINT_KEY)) {
+          localStorage.setItem(HINT_KEY, "1");
+          out("L'univers a remarqué. Il ne dit rien, mais il a remarqué.");
+        }
+      };
+
+      for (let i = 0; i < 32; i++) {
+        const backgroundStar = document.createElement("i");
+        backgroundStar.style.left = Math.random() * 98 + "%";
+        backgroundStar.style.top = Math.random() * 95 + "%";
+        backgroundStar.style.animationDelay = Math.random() * 2 + "s";
+        starfield.appendChild(backgroundStar);
+      }
+
+      stars.forEach((star) => paint(star.x, star.y));
+      syncStats();
+
       starfield.onclick = (event) => {
+        const left = Number((event.offsetX / starfield.clientWidth * 100).toFixed(2));
+        const top = Number((event.offsetY / starfield.clientHeight * 100).toFixed(2));
 
-        const star = document.createElement("i");
-
-        star.style.left =
-          (event.offsetX / starfield.clientWidth * 100) + "%";
-
-        star.style.top =
-          (event.offsetY / starfield.clientHeight * 100) + "%";
-
-        starfield.appendChild(star);
+        paint(left, top);
+        stars.push({ x: left, y: top });
+        save();
+        syncStats();
 
         window.ArchiveAudio.sfx("chime");
-
       };
 
     }
@@ -916,7 +1011,11 @@
     // AURA INCIDENT
     // ----------------------------------------------------------
 
+    let auraStage = 0;
+
     el.querySelector("[data-aura]")?.addEventListener("click", () => {
+
+      auraStage = Math.min(3, auraStage + 1);
 
       el.classList.add("glitch");
 
@@ -924,11 +1023,28 @@
         el.classList.remove("glitch");
       }, 800);
 
-      out(
-        "AURA LEVEL: INEXPLICABLE. TÉMOINS : CONFUS. STYLE : INCONTESTABLE."
-      );
+      const levels = ["LATENT", "MODÉRÉ", "INEXPLICABLE", "INCONTESTABLE"];
+      const reports = [
+        "",
+        "Aura modérée. Les feuilles bougent un peu trop pour un mois de décembre.",
+        "Aura inexpliquée. Le blocus a officiellement perdu son calme.",
+        "AURA INCONTESTABLE. TÉMOINS : CONFUS. STYLE : INDÉNIABLE. Rapport classé sans suite, par respect pour la concurrence."
+      ];
 
-      window.ArchiveAudio.sfx("success");
+      const levelEl = document.getElementById(`${id}-level`);
+      const hitsEl = document.getElementById(`${id}-hits`);
+
+      if (levelEl) {
+        levelEl.textContent = `NIVEAU: ${levels[auraStage]}`;
+      }
+
+      if (hitsEl) {
+        hitsEl.textContent = `ACTIVATIONS: ${auraStage}/3`;
+      }
+
+      out(reports[auraStage]);
+
+      window.ArchiveAudio.sfx(auraStage >= 3 ? "success" : "click");
 
     });
 
@@ -960,18 +1076,31 @@
 
       const textarea = el.querySelector("textarea");
       const value = textarea.value.trim();
+      const answers = [
+        "Rien n'est perdu. Certaines choses attendent juste leur date d'ouverture.",
+        "Tu regardes déjà dans la bonne direction.",
+        "La réponse était dans un des fichiers précédents.",
+        "L'univers préfère te laisser décider celle-là.",
+        "Demande encore demain, la réponse sera plus gentille.",
+        "Oui. Mais pas pour les raisons que tu crois."
+      ];
 
-      if (value) {
-
-        localStorage.setItem("december-question", value);
-
-        out("Question enregistrée dans ce navigateur.");
-
-      } else {
+      if (!value) {
 
         out("Aucune donnée à enregistrer.");
 
+        return;
+
       }
+
+      const answer = answers[Math.floor(Math.random() * answers.length)];
+
+      localStorage.setItem("december-question", value);
+      localStorage.setItem("december-question-answer", answer);
+
+      out(`<strong>QUESTION ENREGISTRÉE.</strong><br><br>L'UNIVERS RÉPOND :<br>« ${answer} »`);
+
+      window.ArchiveAudio.sfx("chime");
 
     });
 
@@ -980,21 +1109,75 @@
     // DECODE SIGNAL
     // ----------------------------------------------------------
 
-    el.querySelector("[data-signal]")?.addEventListener("click", () => {
+    const cipherLine = document.getElementById(`${id}-line`);
 
-      const value = el.querySelector("input")
-        .value
-        .trim()
-        .toUpperCase()
-        .replace(/[^A-Z]/g, "");
+    if (cipherLine) {
 
-      out(
-        value === "WIRED"
-          ? "SIGNAL RESTORED. WELCOME TO THE WIRED."
-          : "SIGNAL UNSTABLE. TRY AGAIN."
-      );
+      const fragments = Array.from(el.querySelectorAll("[data-frag]"));
+      const target = "LE SIGNAL N'EST PAS PERDU IL ATTENDAIT";
+      let picked = [];
 
-    });
+      const renderLine = () => {
+        if (!picked.length) {
+          cipherLine.innerHTML = '<span class="cipher-empty">…</span>';
+          return;
+        }
+
+        cipherLine.innerHTML = picked
+          .map((value) => `<span class="cipher-chip">${esc(value)}</span>`)
+          .join("");
+      };
+
+      fragments.forEach((button) => {
+
+        button.addEventListener("click", () => {
+
+          if (button.dataset.used === "1") {
+            return;
+          }
+
+          button.dataset.used = "1";
+          picked.push(button.dataset.frag);
+          renderLine();
+
+          window.ArchiveAudio.sfx("click");
+
+          if (picked.length === 3) {
+
+            if (picked.join(" ") === target) {
+
+              out("SIGNAL RESTAURÉ. « LE SIGNAL N'EST PAS PERDU. IL ATTENDAIT. »");
+
+              window.ArchiveAudio.sfx("success");
+
+            } else {
+
+              out("ORDRE INSTABLE. LE MESSAGE SE DISLOQUE — RECOMMENCE.");
+
+              window.ArchiveAudio.sfx("error");
+
+            }
+
+          }
+
+        });
+
+      });
+
+      el.querySelector("[data-cipher-reset]")?.addEventListener("click", () => {
+
+        picked = [];
+
+        fragments.forEach((button) => {
+          button.dataset.used = "";
+        });
+
+        renderLine();
+        out("");
+
+      });
+
+    }
 
 
     // ----------------------------------------------------------
@@ -1003,18 +1186,238 @@
 
     el.querySelector("[data-final]")?.addEventListener("click", () => {
 
-      const value = el.querySelector("input")
-        .value
-        .trim()
-        .toUpperCase();
+      const clean = (value) => value
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]/g, "");
 
-      out(
-        value === "WIRED"
-          ? "ACCESS GRANTED. FILE 024 UNLOCKED WHEN ITS DATE ARRIVES."
-          : "ACCESS DENIED. CHECK THE TRANSMISSION."
-      );
+      const checks = [
+        { input: el.querySelector('[data-q="pull"]'), ok: (value) => /pull/.test(value) },
+        { input: el.querySelector('[data-q="m101"]'), ok: (value) => /m101|moulinet/.test(value) },
+        { input: el.querySelector('[data-q="wired"]'), ok: (value) => /wired/.test(value) }
+      ];
+
+      let allOk = true;
+
+      checks.forEach((check) => {
+
+        if (!check.input) {
+          return;
+        }
+
+        const value = clean(check.input.value);
+        const valid = value.length > 0 && check.ok(value);
+
+        check.input.classList.toggle("ok", valid);
+        check.input.classList.toggle("bad", !valid);
+
+        if (!valid) {
+          allOk = false;
+        }
+
+      });
+
+      if (allOk) {
+
+        out("ACCESS GRANTED. LE COFFRE EST OUVERT. FILE 024 T'ATTEND.");
+
+        window.ArchiveAudio.sfx("success");
+
+      } else {
+
+        out("ACCESS DENIED. UNE RÉPONSE EST INCOMPLÈTE — RELIS LES FICHIERS.");
+
+        window.ArchiveAudio.sfx("error");
+
+      }
 
     });
+
+
+    // ----------------------------------------------------------
+    // LUNAR PHASE (jour 8)
+    // ----------------------------------------------------------
+
+    const phaseCanvas = el.querySelector(".moon-phase-disc");
+
+    if (phaseCanvas) {
+
+      const SYNODIC = 29.530588853;
+      const KNOWN_NEW_MOON = Date.UTC(2000, 0, 6, 18, 14);
+      const age = (((Date.now() - KNOWN_NEW_MOON) / 86400000) % SYNODIC + SYNODIC) % SYNODIC;
+      const phase = age / SYNODIC;
+      const illumination = Math.round((1 - Math.cos(phase * Math.PI * 2)) / 2 * 100);
+      const names = [
+        "NOUVELLE LUNE",
+        "PREMIER CROISSANT",
+        "PREMIER QUARTIER",
+        "GIBBEUSE CROISSANTE",
+        "PLEINE LUNE",
+        "GIBBEUSE DÉCROISSANTE",
+        "DERNIER QUARTIER",
+        "DERNIER CROISSANT"
+      ];
+
+      const nameEl = document.getElementById(`${id}-phase-name`);
+      const detailEl = document.getElementById(`${id}-phase-detail`);
+
+      if (nameEl) {
+        nameEl.textContent = names[Math.round(phase * 8) % 8];
+      }
+
+      if (detailEl) {
+        detailEl.textContent = `${illumination}% ÉCLAIRÉE // ${Math.round(age)} JOURS`;
+      }
+
+      const pctx = phaseCanvas.getContext("2d");
+      const size = phaseCanvas.width;
+      const center = size / 2;
+      const radius = center - 4;
+      const light = {
+        x: Math.sin(phase * Math.PI * 2),
+        z: -Math.cos(phase * Math.PI * 2)
+      };
+
+      const image = pctx.createImageData(size, size);
+      const data = image.data;
+
+      for (let yPixel = 0; yPixel < size; yPixel++) {
+        for (let xPixel = 0; xPixel < size; xPixel++) {
+          const nx = (xPixel - center) / radius;
+          const ny = (yPixel - center) / radius;
+          const d2 = nx * nx + ny * ny;
+
+          if (d2 > 1) {
+            continue;
+          }
+
+          const nz = Math.sqrt(1 - d2);
+          const facing = nx * light.x + nz * light.z;
+          const index = (yPixel * size + xPixel) * 4;
+
+          if (facing > 0) {
+            const shade = 0.78 + nz * 0.22;
+            data[index] = Math.round(233 * shade);
+            data[index + 1] = Math.round(238 * shade);
+            data[index + 2] = Math.round(247 * shade);
+          } else {
+            data[index] = 16;
+            data[index + 1] = 23;
+            data[index + 2] = 38;
+          }
+
+          data[index + 3] = 255;
+        }
+      }
+
+      pctx.putImageData(image, 0, 0);
+
+    }
+
+
+    // ----------------------------------------------------------
+    // TEN CANDLES (jour 14)
+    // ----------------------------------------------------------
+
+    const candles = Array.from(el.querySelectorAll("[data-candle]"));
+
+    if (candles.length) {
+
+      const total = candles.length;
+
+      const syncCandles = () => {
+        const lit = candles.filter((candle) => candle.classList.contains("lit")).length;
+
+        if (lit === total) {
+          out(`
+          <div class="ten-stamp">10 ANS</div>
+          <p>Dix bougies, dix ans, et une guitare qui n'a pas fini de servir.</p>`);
+          window.ArchiveAudio.sfx("success");
+        } else if (lit > 0) {
+          out(`${lit} / ${total} bougies allumées.`);
+        } else {
+          out("");
+        }
+      };
+
+      candles.forEach((candle) => {
+        candle.addEventListener("click", () => {
+          candle.classList.toggle("lit");
+          window.ArchiveAudio.sfx("click");
+          syncCandles();
+        });
+      });
+
+    }
+
+
+    // ----------------------------------------------------------
+    // NEW MEMORIES (jour 21)
+    // ----------------------------------------------------------
+
+    const memoryBoard = document.getElementById(`${id}-board`);
+
+    if (memoryBoard) {
+
+      const MEMORY_KEY = "december-memories";
+      const input = el.querySelector(".memory-form input");
+      let memories = [];
+
+      try {
+        memories = JSON.parse(localStorage.getItem(MEMORY_KEY) || "[]");
+      } catch (error) {
+        memories = [];
+      }
+
+      if (!Array.isArray(memories)) {
+        memories = [];
+      }
+
+      const renderMemories = () => {
+        memoryBoard.innerHTML = memories.length
+          ? memories
+              .map((entry, index) => `
+              <article class="memory-card">
+                <p>${esc(entry.text)}</p>
+                <small>MEMORY_${String(index + 25).padStart(3, "0")}.DAT // ${esc(entry.date)}</small>
+              </article>`)
+              .join("")
+          : "";
+      };
+
+      el.querySelector("[data-add-memory]")?.addEventListener("click", () => {
+
+        const text = input.value.trim();
+
+        if (!text) {
+          out("Rien à épingler pour l'instant.");
+          return;
+        }
+
+        memories.push({
+          text,
+          date: new Date()
+            .toLocaleDateString("fr-FR", { day: "2-digit", month: "short" })
+            .toUpperCase()
+        });
+
+        try {
+          localStorage.setItem(MEMORY_KEY, JSON.stringify(memories.slice(-12)));
+        } catch (error) {
+          /* keep it on screen for this visit */
+        }
+
+        input.value = "";
+        renderMemories();
+        out("Souvenir épinglé. L'archive a grandi d'une ligne.");
+        window.ArchiveAudio.sfx("success");
+
+      });
+
+      renderMemories();
+
+    }
 
 
     // ----------------------------------------------------------
@@ -1492,6 +1895,7 @@
 
     let count = 0;
     let found = false;
+    let burst = 0;
 
 
     function draw() {
@@ -1532,7 +1936,7 @@
       ctx.font = "12px monospace";
 
       ctx.fillText(
-        "SEARCH AREA // CLICK THE TOKEN",
+        "ZONE DE RECHERCHE // CLIQUE SUR LE JETON",
         22,
         34
       );
@@ -1550,6 +1954,38 @@
       ctx.font = "10px monospace";
 
       ctx.fillText("?", x + 22, y - 12);
+
+      if (burst) {
+
+        const progress = (performance.now() - burst) / 1100;
+
+        if (progress >= 1) {
+
+          burst = 0;
+
+        } else {
+
+          for (let i = 0; i < 26; i++) {
+
+            const angle = (i / 26) * Math.PI * 2;
+            const distance = 10 + progress * 90;
+
+            ctx.fillStyle = i % 3 ? "#b5edc3" : "#f4d488";
+
+            ctx.fillRect(
+              x + Math.cos(angle) * distance,
+              y + Math.sin(angle) * distance - progress * 18,
+              3,
+              3
+            );
+
+          }
+
+          requestAnimationFrame(draw);
+
+        }
+
+      }
 
     }
 
@@ -1573,7 +2009,7 @@
       const counter = document.getElementById(`${id}-count`);
 
       if (counter) {
-        counter.textContent = `SEARCHES: ${count}`;
+        counter.textContent = `ESSAIS: ${count}`;
       }
 
 
@@ -1583,10 +2019,18 @@
 
         found = true;
 
+        const stateEl = document.getElementById(`${id}-state`);
+
+        if (stateEl) {
+          stateEl.textContent = "JETON: RÉCUPÉRÉ";
+        }
+
         result(
           `${id}-out`,
-          "TOKEN RECOVERED. L'archive te remercie pour ta vigilance."
+          "JETON RÉCUPÉRÉ. VICTOIRE ROYALE. +1 ARCHIVE."
         );
+
+        burst = performance.now();
 
         window.ArchiveAudio.sfx("success");
 
