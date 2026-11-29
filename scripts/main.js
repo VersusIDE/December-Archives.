@@ -71,11 +71,11 @@
     if(!dateAllowed(f)){toast("FILE LOCKED // WAIT FOR ITS DATE");return}
     if(f.id===24){
       if(lastFileRunning)return;
-      window.ArchiveAudio.sfx("open");window.ArchiveAudio.scene(f.kind);
+      window.ArchiveAudio.sfx("open");if(f.kind!=="asmr")window.ArchiveAudio.scene(f.kind);
       revealLastFile(f);
       return;
     }
-    window.ArchiveAudio.sfx("open");window.ArchiveAudio.scene(f.kind);
+    window.ArchiveAudio.sfx("open");if(f.kind!=="asmr")window.ArchiveAudio.scene(f.kind);
     opened.add(f.id);localStorage.setItem(openedKey,JSON.stringify([...opened]));renderGrid();
     const content=window.ArchiveGames.render(f),win=openWindow(`${pad(f.id)} / ${f.title}`,content,["backrooms","token","cosmos","moon","galaxy","space","earth","orbits","milkyway"].includes(f.kind),f.kind);
     window.ArchiveGames.init(win,f);
