@@ -281,11 +281,18 @@
       "assets_poems_love_gamble_queen_dealer"
     ],
     "14": [
+      "scripts_v",
+      "scripts_v_face",
+      "scripts_v_line",
+      "scripts_v_mount",
+      "scripts_v_say"
+    ],
+    "15": [
       "scripts_envelope",
       "scripts_envelope_build",
       "scripts_envelope_open"
     ],
-    "15": [
+    "16": [
       "scripts_data"
     ]
   },
@@ -304,8 +311,9 @@
     "11": 0.38095238095238093,
     "12": 0.4666666666666667,
     "13": 0.3333333333333333,
-    "14": 1.0,
-    "15": 1.0
+    "14": 0.6,
+    "15": 1.0,
+    "16": 1.0
   },
   "gods": [
     {
@@ -420,7 +428,7 @@
     {
       "type": "bridge_node",
       "question": "Why does `initCosmos()` connect `W.I.R.E.D. Archive Desktop UI` to `Local Preview HTTP Server`?",
-      "why": "High betweenness centrality (0.217) - this node is a cross-community bridge."
+      "why": "High betweenness centrality (0.208) - this node is a cross-community bridge."
     },
     {
       "type": "verify_inferred",
@@ -440,12 +448,12 @@
     {
       "type": "bridge_node",
       "question": "Why does `save()` connect `W.I.R.E.D. Archive Desktop UI` to `ASCII Bouquet Renderer`?",
-      "why": "High betweenness centrality (0.161) - this node is a cross-community bridge."
+      "why": "High betweenness centrality (0.154) - this node is a cross-community bridge."
     },
     {
       "type": "bridge_node",
       "question": "Why does `stars()` connect `ASCII Bouquet Renderer` to `W.I.R.E.D. Archive Desktop UI`?",
-      "why": "High betweenness centrality (0.160) - this node is a cross-community bridge."
+      "why": "High betweenness centrality (0.154) - this node is a cross-community bridge."
     }
   ]
 }

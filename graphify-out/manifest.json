@@ -195,5 +195,18 @@
     "ast_hash": "3c46f59fc6a01bec892c4d00c8e798f4",
     "semantic_hash": "3c46f59fc6a01bec892c4d00c8e798f4",
     "ast_empty": true
+  },
+  "scripts/v.js": {
+    "mtime": 1795983586.9266505,
+    "seen": 1795984812.099769,
+    "ast_hash": "32720cf249f907e27f2644e58108540b",
+    "semantic_hash": "32720cf249f907e27f2644e58108540b"
+  },
+  "styles/v.css": {
+    "mtime": 1795983587.8747866,
+    "seen": 1795984812.099769,
+    "ast_hash": "e7bbb99b3e13f8b25ccfa42531687b65",
+    "semantic_hash": "e7bbb99b3e13f8b25ccfa42531687b65",
+    "ast_empty": true
   }
 }

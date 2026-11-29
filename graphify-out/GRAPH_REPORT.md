@@ -4,12 +4,12 @@
 - cluster-only mode — file stats not available
 
 ## Summary
-- 256 nodes · 654 edges · 16 communities (14 shown, 2 thin omitted)
-- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 52 edges (avg confidence: 0.85)
+- 261 nodes · 660 edges · 17 communities (15 shown, 2 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 56 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f88b0111`
+- Built from commit: `13901ea3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -29,6 +29,7 @@
 - M101 Pinwheel Galaxy Astronomical Image
 - Le cœur muet (The Mute Heart)
 - envelope.js
+- data.js
 
 ## God Nodes (most connected - your core abstractions)
 1. `px()` - 44 edges
@@ -62,7 +63,7 @@
 - **ASCII Rendering System** — readme_animated_ascii, readme_local_ascii_bouquet, index_ascii_magic_cdn, index_client_scripts [INFERRED 0.85]
 - **Audio Playback and Fallback Pipeline** — readme_web_audio_engine, readme_local_tracks, index_audio_element, index_dock_controls [INFERRED 0.85]
 
-## Communities (16 total, 2 thin omitted)
+## Communities (17 total, 2 thin omitted)
 
 ### Community 0 - "ASCII Bouquet Renderer"
 Cohesion: 0.18
@@ -120,16 +121,20 @@ Nodes (6): Galactic Core, M101 Pinwheel Galaxy Astronomical Image, False-Color I
 Cohesion: 0.33
 Nodes (6): Les âmes sourdes (The Deaf Souls), Le cœur muet (The Mute Heart), La nuit des incompris, Fragile Ace of Hearts, Love Gamble, The Queen Who Deals
 
+### Community 14 - "envelope.js"
+Cohesion: 0.60
+Nodes (3): face(), mount(), say()
+
 ## Knowledge Gaps
 - **10 isolated node(s):** `False-Color Infrared and Optical Composite`, `Background and Foreground Starfield`, `Les âmes sourdes (The Deaf Souls)`, `The Queen Who Deals`, `Archive Track Audio Element` (+5 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 30 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 31 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `initCosmos()` connect `W.I.R.E.D. Archive Desktop UI` to `Local Preview HTTP Server`?**
-  _High betweenness centrality (0.217) - this node is a cross-community bridge._
+  _High betweenness centrality (0.208) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `initCosmos()` (e.g. with `clockNatural()` and `loop()`) actually correct?**
   _`initCosmos()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `False-Color Infrared and Optical Composite`, `Background and Foreground Starfield`, `Les âmes sourdes (The Deaf Souls)` to the rest of the system?**
@@ -137,6 +142,6 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `W.I.R.E.D. Archive Desktop UI` be split into smaller, more focused modules?**
   _Cohesion score 0.11153846153846154 - nodes in this community are weakly interconnected._
 - **Why does `save()` connect `W.I.R.E.D. Archive Desktop UI` to `ASCII Bouquet Renderer`?**
-  _High betweenness centrality (0.161) - this node is a cross-community bridge._
+  _High betweenness centrality (0.154) - this node is a cross-community bridge._
 - **Why does `stars()` connect `ASCII Bouquet Renderer` to `W.I.R.E.D. Archive Desktop UI`?**
-  _High betweenness centrality (0.160) - this node is a cross-community bridge._
+  _High betweenness centrality (0.154) - this node is a cross-community bridge._

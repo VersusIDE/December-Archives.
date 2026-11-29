@@ -281,11 +281,18 @@
       "assets_poems_love_gamble_queen_dealer"
     ],
     "14": [
+      "scripts_v",
+      "scripts_v_face",
+      "scripts_v_line",
+      "scripts_v_mount",
+      "scripts_v_say"
+    ],
+    "15": [
       "scripts_envelope",
       "scripts_envelope_build",
       "scripts_envelope_open"
     ],
-    "15": [
+    "16": [
       "scripts_data"
     ]
   },
@@ -304,8 +311,9 @@
     "11": 0.38095238095238093,
     "12": 0.4666666666666667,
     "13": 0.3333333333333333,
-    "14": 1.0,
-    "15": 1.0
+    "14": 0.6,
+    "15": 1.0,
+    "16": 1.0
   },
   "gods": [
     {
@@ -354,34 +362,12 @@
       "degree": 14
     },
     {
-      "id": "scripts_companions_line",
-      "label": "line()",
+      "id": "scripts_companions_0",
+      "label": "0()",
       "degree": 13
     }
   ],
   "surprises": [
-    {
-      "source": "Dependency-Free Architecture",
-      "target": "Vanilla JS Script Bundle",
-      "source_files": [
-        "README.md",
-        "index.html"
-      ],
-      "confidence": "INFERRED",
-      "relation": "rationale_for",
-      "why": "inferred connection - not explicitly stated in source; peripheral node `Dependency-Free Architecture` unexpectedly reaches hub `Vanilla JS Script Bundle`"
-    },
-    {
-      "source": "Le c\u0153ur muet (The Mute Heart)",
-      "target": "Fragile Ace of Hearts",
-      "source_files": [
-        "assets/poems/La nuit des incompris.txt",
-        "assets/poems/Love Gamble.txt"
-      ],
-      "confidence": "INFERRED",
-      "relation": "semantically_similar_to",
-      "why": "inferred connection - not explicitly stated in source; semantically similar concepts with no structural link"
-    },
     {
       "source": "save()",
       "target": "stars()",
@@ -405,14 +391,36 @@
       "why": "inferred connection - not explicitly stated in source; bridges separate communities"
     },
     {
-      "source": "Local Authorized MP3 Tracks",
-      "target": "Archive Track Audio Element",
+      "source": "Le c\u0153ur muet (The Mute Heart)",
+      "target": "Fragile Ace of Hearts",
+      "source_files": [
+        "assets/poems/La nuit des incompris.txt",
+        "assets/poems/Love Gamble.txt"
+      ],
+      "confidence": "INFERRED",
+      "relation": "semantically_similar_to",
+      "why": "inferred connection - not explicitly stated in source; semantically similar concepts with no structural link"
+    },
+    {
+      "source": "Dependency-Free Architecture",
+      "target": "Vanilla JS Script Bundle",
       "source_files": [
         "README.md",
         "index.html"
       ],
       "confidence": "INFERRED",
-      "relation": "shares_data_with",
+      "relation": "rationale_for",
+      "why": "inferred connection - not explicitly stated in source; peripheral node `Dependency-Free Architecture` unexpectedly reaches hub `Vanilla JS Script Bundle`"
+    },
+    {
+      "source": "finish()",
+      "target": "frame()",
+      "source_files": [
+        "scripts/guide.js",
+        "scripts/starfield.js"
+      ],
+      "confidence": "INFERRED",
+      "relation": "indirect_call",
       "why": "inferred connection - not explicitly stated in source"
     }
   ],
