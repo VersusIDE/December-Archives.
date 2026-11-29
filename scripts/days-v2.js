@@ -29,6 +29,23 @@
     }
   };
 
+  const norm = (value) => String(value)
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]/g, "");
+
+  const MORSE = {
+    A: ".-", B: "-...", C: "-.-.", D: "-..", E: ".", F: "..-.",
+    G: "--.", H: "....", I: "..", J: ".---", K: "-.-", L: ".-..",
+    M: "--", N: "-.", O: "---", P: ".--.", Q: "--.-", R: ".-.",
+    S: "...", T: "-", U: "..-", V: "...-", W: ".--", X: "-..-",
+    Y: "-.--", Z: "--.."
+  };
+
+  const CHEST_COUNT = 5;
+  const SIGNAL_WORD = "IL ATTENDAIT";
+
   // ------------------------------------------------------------
   // JOUR 1 — THE BEGINNING
   // ------------------------------------------------------------
@@ -153,6 +170,253 @@
   }
 
   // ------------------------------------------------------------
+  // JOUR 5 — THE FORTNITE TOKEN
+  //   Cinq coffres, un seul jeton, qui change de place à chaque erreur.
+  // ------------------------------------------------------------
+
+  function renderChests(file, id) {
+    const chests = Array.from({ length: CHEST_COUNT }, (_, index) => `
+      <button type="button" class="chest" data-chest="${index}" aria-label="Ouvrir le coffre ${index + 1}">
+        <span class="chest-glyph" aria-hidden="true">▣</span>
+        <span class="chest-label">COFFRE ${String(index + 1).padStart(2, "0")}</span>
+      </button>`).join("");
+
+    return `<div id="${id}">
+      <p>${esc(file.body)}</p>
+
+      <div class="chest-grid">${chests}</div>
+
+      <div class="game-hud">
+        <span id="${id}-count">ESSAIS: 0</span>
+        <span id="${id}-state">JETON: NON RÉCUPÉRÉ</span>
+      </div>
+
+      <div id="${id}-out"></div>
+
+      <p class="micro">
+        CARGAISON // FILE 005 // UN SEUL COFFRE CONTIENT LE JETON.
+        IL CHANGE DE PLACE À CHAQUE ERREUR.
+      </p>
+    </div>`;
+  }
+
+  function initChests(el, id) {
+    const chests = Array.from(el.querySelectorAll("[data-chest]"));
+    const countEl = document.getElementById(`${id}-count`);
+    const stateEl = document.getElementById(`${id}-state`);
+    const out = document.getElementById(`${id}-out`);
+
+    if (!chests.length) {
+      return;
+    }
+
+    let token = Math.floor(Math.random() * chests.length);
+    let attempts = 0;
+    let found = false;
+
+    const feedback = (html) => {
+      if (out) {
+        out.innerHTML = `<div class="result">${html}</div>`;
+      }
+    };
+
+    const line = (button) => button.querySelector(".chest-label");
+
+    const react = () => {
+      if (attempts === 1) {
+        return "token is real.";
+      }
+
+      if (attempts <= 3) {
+        return "Tu t'acharnes encore à l'avoir ?";
+      }
+
+      return "Le prochain coffre est le bon... Si ça l'est pas, alors c'est le suivant.";
+    };
+
+    const resetAll = (message) => {
+      chests.forEach((button, index) => {
+        button.disabled = false;
+        button.classList.remove("empty", "win");
+
+        if (line(button)) {
+          line(button).textContent = `COFFRE ${String(index + 1).padStart(2, "0")}`;
+        }
+      });
+
+      token = Math.floor(Math.random() * chests.length);
+
+      if (message) {
+        feedback(message);
+      }
+    };
+
+    chests.forEach((button, index) => {
+      button.addEventListener("click", () => {
+        if (found || button.disabled) {
+          return;
+        }
+
+        attempts += 1;
+
+        if (countEl) {
+          countEl.textContent = `ESSAIS: ${attempts}`;
+        }
+
+        if (index === token) {
+          found = true;
+
+          chests.forEach((chest) => {
+            chest.disabled = true;
+          });
+
+          button.classList.add("win");
+          button.classList.remove("empty");
+
+          if (line(button)) {
+            line(button).textContent = "JETON !";
+          }
+
+          if (stateEl) {
+            stateEl.textContent = "JETON: RÉCUPÉRÉ";
+          }
+
+          feedback("JETON RÉCUPÉRÉ. VICTOIRE ROYALE. +1 ARCHIVE.");
+          window.ArchiveAudio?.sfx?.("success");
+          window.ArchiveV?.say("Le token is real. Tu l'as trouvé.");
+          return;
+        }
+
+        button.classList.add("empty");
+        button.disabled = true;
+
+        if (line(button)) {
+          line(button).textContent = "VIDE";
+        }
+
+        const remaining = chests.map((chest, position) => position).filter((position) => !chests[position].disabled);
+
+        if (!remaining.length) {
+          resetAll("AUCUN COFFRE RESTANT. LA CARGAISON EST RÉINITIALISÉE — LE JETON EST REPARTI AILLEURS.");
+        } else {
+          token = remaining[Math.floor(Math.random() * remaining.length)];
+          feedback("COFFRE VIDE. LE JETON A CHANGÉ DE PLACE — IL EST DANS UN DES COFFRES ENCORE FERMÉS.");
+        }
+
+        window.ArchiveAudio?.sfx?.("error");
+        window.ArchiveV?.say(react());
+      });
+    });
+  }
+
+  // ------------------------------------------------------------
+  // JOUR 19 — THE LOST SIGNAL
+  //   Un message en morse à décoder, avec indices et validation tolérante.
+  // ------------------------------------------------------------
+
+  function renderSignal(file, id) {
+    const groups = SIGNAL_WORD
+      .split("")
+      .filter((char) => MORSE[char])
+      .map((char) => `<span class="morse-group">${MORSE[char]}</span>`)
+      .join("");
+
+    const letters = SIGNAL_WORD.replace(/\s/g, "").length;
+
+    return `<div id="${id}">
+      <p>${esc(file.body)}</p>
+
+      <div class="morse-line" aria-label="Message en morse à décoder">${groups}</div>
+
+      <div class="morse-row">
+        <input id="${id}-morse" placeholder="TA TRADUCTION" autocomplete="off" spellcheck="false">
+        <button type="button" data-morse-check>DÉCODER</button>
+        <button type="button" data-morse-hint>INDICE</button>
+      </div>
+
+      <div class="morse-hint" id="${id}-hint"></div>
+      <div id="${id}-out"></div>
+
+      <p class="micro">
+        MORSE // ${letters} LETTRES // UN GROUPE PAR LETTRE // CASSE ET ACCENTS IGNORÉS
+      </p>
+    </div>`;
+  }
+
+  function initSignal(el, id) {
+    const input = document.getElementById(`${id}-morse`);
+    const check = el.querySelector("[data-morse-check]");
+    const hintButton = el.querySelector("[data-morse-hint]");
+    const hintBox = document.getElementById(`${id}-hint`);
+    const out = document.getElementById(`${id}-out`);
+    const answer = norm(SIGNAL_WORD);
+    const hints = [
+      "Le message commence par « IL ».",
+      "Il finit par « AIT » et parle de quelqu'un qui n'a pas oublié."
+    ];
+    let hintIndex = 0;
+
+    if (!input || !check) {
+      return;
+    }
+
+    const feedback = (html) => {
+      if (out) {
+        out.innerHTML = `<div class="result">${html}</div>`;
+      }
+    };
+
+    const solve = () => {
+      const value = norm(input.value);
+
+      if (!value) {
+        feedback("Le signal attend une traduction.");
+        return;
+      }
+
+      if (value === answer) {
+        feedback("SIGNAL RESTAURÉ. « IL ATTENDAIT. »");
+        input.disabled = true;
+        check.disabled = true;
+
+        if (hintButton) {
+          hintButton.disabled = true;
+        }
+
+        window.ArchiveAudio?.sfx?.("success");
+        window.ArchiveV?.say("Il attendait. Tu as compris. C'est tout ce que je voulais savoir.");
+        return;
+      }
+
+      feedback("TRADUCTION INSTABLE. CE N'EST PAS ENCORE ÇA.");
+      window.ArchiveAudio?.sfx?.("error");
+      window.ArchiveV?.say("... non. Écoute le rythme, pas les lettres.");
+    };
+
+    check.addEventListener("click", solve);
+
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        solve();
+      }
+    });
+
+    hintButton?.addEventListener("click", () => {
+      if (hintIndex >= hints.length) {
+        feedback("Plus d'indice. Il reste toi et le message.");
+        return;
+      }
+
+      if (hintBox) {
+        hintBox.innerHTML += `<div class="puzzle-hint"><strong>INDICE ${hintIndex + 1}</strong><br>${esc(hints[hintIndex])}</div>`;
+      }
+
+      hintIndex += 1;
+    });
+  }
+
+  // ------------------------------------------------------------
   // BRANCHEMENT
   // ------------------------------------------------------------
 
@@ -166,6 +430,14 @@
 
       if (file.kind === "asmr") {
         return renderAsmr(file, id);
+      }
+
+      if (file.kind === "token") {
+        return renderChests(file, id);
+      }
+
+      if (file.kind === "signal") {
+        return renderSignal(file, id);
       }
 
       return base.render(file);
@@ -186,6 +458,16 @@
 
       if (file.kind === "asmr") {
         initAsmr(el, id);
+        return undefined;
+      }
+
+      if (file.kind === "token") {
+        initChests(el, id);
+        return undefined;
+      }
+
+      if (file.kind === "signal") {
+        initSignal(el, id);
         return undefined;
       }
 
