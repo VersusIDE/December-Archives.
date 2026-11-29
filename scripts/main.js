@@ -82,7 +82,22 @@
   }
   function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),1800)}
   function info(){openWindow("ABOUT",`<h2>The calendar countdown</h2><p>Une archive personnelle, construite comme un vieux bureau connecté au W.I.R.E.D.</p><p>Ouvre un fichier chaque jour. Certains contiennent des mini-jeux, d'autres des souvenirs, des sons ou des messages.</p><p class="micro">PROGRESS IS STORED LOCALLY ON THIS DEVICE.</p>`)}
-  function progress(){const n=opened.size;openWindow("PROGRESS",`<h2>ARCHIVE STATUS</h2><p>${n} / 24 fichiers consultés.</p><div class="progress-track"><span style="width:${n/24*100}%"></span></div><p class="micro">${Math.round(n/24*100)}% COMPLETE</p><button id="resetProgress">RESET LOCAL PROGRESS</button>`).querySelector("#resetProgress").onclick=()=>{opened.clear();localStorage.removeItem(openedKey);renderGrid();layer.lastChild?.remove();if(isAdminUser()){window.ArchivePaper?.reset?.();toast("PREVIEW RESET // BASE DIRECTION RESTORED")}else{toast("LOCAL PROGRESS RESET")}}}
+  function resetArchive(){
+    opened.clear();localStorage.removeItem(openedKey);
+    window.dispatchEvent(new Event("december:cosmos-reset"));
+    localStorage.removeItem("december-cosmos-v2");localStorage.removeItem("december-cosmos-stars");localStorage.removeItem("december-cosmos-hint");
+    renderGrid();
+    if(isAdminUser()){window.ArchivePaper?.reset?.();toast("PREVIEW RESET // BASE DIRECTION RESTORED")}else{toast("LOCAL PROGRESS RESET")}
+  }
+  function progress(){
+    const n=opened.size;
+    const win=openWindow("PROGRESS",`<h2>ARCHIVE STATUS</h2><p>${n} / 24 fichiers consultés.</p><div class="progress-track"><span style="width:${n/24*100}%"></span></div><p class="micro">${Math.round(n/24*100)}% COMPLETE</p><button id="resetProgress">RESET LOCAL PROGRESS</button><div class="reset-confirm" id="resetConfirm" hidden role="alert"><p class="micro">CETTE ACTION EFFACE LA PROGRESSION ET LE CIEL DU JOUR 10.</p><div class="reset-confirm-actions"><button type="button" id="resetConfirmYes">TOUT EFFACER</button><button type="button" id="resetConfirmNo">ANNULER</button></div></div>`);
+    const trigger=win.querySelector("#resetProgress"),confirm=win.querySelector("#resetConfirm");
+    const confirmYes=win.querySelector("#resetConfirmYes"),confirmNo=win.querySelector("#resetConfirmNo");
+    trigger.onclick=()=>{trigger.hidden=true;confirm.hidden=false;confirmYes.focus()};
+    confirmNo.onclick=()=>{confirm.hidden=true;trigger.hidden=false;trigger.focus()};
+    confirmYes.onclick=()=>{resetArchive();win.remove()};
+  }
   $("aboutButton").onclick=info;$("progressButton").onclick=progress;
   $("previewButton").onclick=()=>{if(!isAdminUser())return;preview=!preview;localStorage.setItem(previewKey,preview?"1":"0");renderGrid();toast(preview?"PREVIEW MODE ENABLED":"PREVIEW MODE DISABLED")};
   $("audioButton").onclick=()=>{window.ArchiveAudio.setEnabled(!window.ArchiveAudio.enabled);toast(window.ArchiveAudio.enabled?"AUDIO ENABLED":"AUDIO DISABLED")};

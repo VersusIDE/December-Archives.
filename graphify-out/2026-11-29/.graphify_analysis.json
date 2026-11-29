@@ -1,0 +1,423 @@
+{
+  "communities": {
+    "0": [
+      "scripts_companions",
+      "scripts_companions_0",
+      "scripts_companions_1",
+      "scripts_companions_10",
+      "scripts_companions_11",
+      "scripts_companions_12",
+      "scripts_companions_13",
+      "scripts_companions_14",
+      "scripts_companions_15",
+      "scripts_companions_16",
+      "scripts_companions_17",
+      "scripts_companions_18",
+      "scripts_companions_19",
+      "scripts_companions_2",
+      "scripts_companions_20",
+      "scripts_companions_21",
+      "scripts_companions_22",
+      "scripts_companions_23",
+      "scripts_companions_24",
+      "scripts_companions_3",
+      "scripts_companions_4",
+      "scripts_companions_5",
+      "scripts_companions_6",
+      "scripts_companions_7",
+      "scripts_companions_8",
+      "scripts_companions_9",
+      "scripts_companions_beam",
+      "scripts_companions_blur",
+      "scripts_companions_city",
+      "scripts_companions_disc",
+      "scripts_companions_drawarm",
+      "scripts_companions_eyesof",
+      "scripts_companions_faceof",
+      "scripts_companions_figure",
+      "scripts_companions_floorplane",
+      "scripts_companions_glow",
+      "scripts_companions_glyph",
+      "scripts_companions_grad3",
+      "scripts_companions_groundshadow",
+      "scripts_companions_hairof",
+      "scripts_companions_hill",
+      "scripts_companions_line",
+      "scripts_companions_lying",
+      "scripts_companions_motes",
+      "scripts_companions_open",
+      "scripts_companions_px",
+      "scripts_companions_rain",
+      "scripts_companions_rect",
+      "scripts_companions_rgba",
+      "scripts_companions_rimof",
+      "scripts_companions_ring",
+      "scripts_companions_scarftail",
+      "scripts_companions_seg",
+      "scripts_companions_sitlegs",
+      "scripts_companions_snow",
+      "scripts_companions_stamp",
+      "scripts_companions_stars",
+      "scripts_companions_vignette"
+    ],
+    "1": [
+      "scripts_games_initcosmos",
+      "scripts_games_initcosmos_addstar",
+      "scripts_games_initcosmos_applygravity",
+      "scripts_games_initcosmos_buildconstellationset",
+      "scripts_games_initcosmos_builddust",
+      "scripts_games_initcosmos_clocknatural",
+      "scripts_games_initcosmos_clusterdead",
+      "scripts_games_initcosmos_constellationbox",
+      "scripts_games_initcosmos_constellationedges",
+      "scripts_games_initcosmos_constellationstate",
+      "scripts_games_initcosmos_derivestructures",
+      "scripts_games_initcosmos_draw",
+      "scripts_games_initcosmos_drawbackdrop",
+      "scripts_games_initcosmos_drawcaptures",
+      "scripts_games_initcosmos_drawconstellationmarks",
+      "scripts_games_initcosmos_drawconstellations",
+      "scripts_games_initcosmos_drawemptymessage",
+      "scripts_games_initcosmos_drawfx",
+      "scripts_games_initcosmos_drawholes",
+      "scripts_games_initcosmos_drawhover",
+      "scripts_games_initcosmos_drawnebulae",
+      "scripts_games_initcosmos_drawremnant",
+      "scripts_games_initcosmos_drawshooting",
+      "scripts_games_initcosmos_drawstar",
+      "scripts_games_initcosmos_formholes",
+      "scripts_games_initcosmos_holereach",
+      "scripts_games_initcosmos_killstar",
+      "scripts_games_initcosmos_loop",
+      "scripts_games_initcosmos_mst",
+      "scripts_games_initcosmos_nearhole",
+      "scripts_games_initcosmos_pickconstellationmembers",
+      "scripts_games_initcosmos_pointerposition",
+      "scripts_games_initcosmos_resetsky",
+      "scripts_games_initcosmos_resize",
+      "scripts_games_initcosmos_save",
+      "scripts_games_initcosmos_setmode",
+      "scripts_games_initcosmos_shuffle",
+      "scripts_games_initcosmos_starat",
+      "scripts_games_initcosmos_starsprite",
+      "scripts_games_initcosmos_updatereadout"
+    ],
+    "2": [
+      "scripts_guide",
+      "scripts_guide_build",
+      "scripts_guide_clearhighlight",
+      "scripts_guide_dock",
+      "scripts_guide_enterarchive",
+      "scripts_guide_finish",
+      "scripts_guide_hasseen",
+      "scripts_guide_init",
+      "scripts_guide_markseen",
+      "scripts_guide_onkey",
+      "scripts_guide_onviewport",
+      "scripts_guide_placenow",
+      "scripts_guide_show",
+      "scripts_guide_start",
+      "scripts_starfield",
+      "scripts_starfield_colorof",
+      "scripts_starfield_frame",
+      "scripts_starfield_makestars",
+      "scripts_starfield_render",
+      "scripts_starfield_resize",
+      "scripts_starfield_start",
+      "scripts_starfield_stop",
+      "scripts_starfield_sync"
+    ],
+    "3": [
+      "scripts_ascii",
+      "scripts_ascii_colorof",
+      "scripts_ascii_creategrid",
+      "scripts_ascii_drawbackdrop",
+      "scripts_ascii_drawbouquet",
+      "scripts_ascii_drawfillers",
+      "scripts_ascii_drawflowers",
+      "scripts_ascii_drawhead",
+      "scripts_ascii_drawpetals",
+      "scripts_ascii_drawstems",
+      "scripts_ascii_drawwrap",
+      "scripts_ascii_mount",
+      "scripts_ascii_mount_frame",
+      "scripts_ascii_mount_stop",
+      "scripts_ascii_register",
+      "scripts_ascii_snapshot",
+      "scripts_ascii_snapshothtml",
+      "scripts_ascii_stembasex",
+      "scripts_ascii_stemx"
+    ],
+    "4": [
+      "index_ascii_magic_cdn",
+      "index_audio_element",
+      "index_boot_overlay",
+      "index_client_scripts",
+      "index_dock_controls",
+      "index_file_grid",
+      "index_stylesheets",
+      "index_window_layer",
+      "index_wired_archive_ui",
+      "readme_animated_ascii",
+      "readme_dependency_free_design",
+      "readme_interactive_games",
+      "readme_local_ascii_bouquet",
+      "readme_local_tracks",
+      "readme_localstorage_progress",
+      "readme_preview_mode",
+      "readme_the_december_files",
+      "readme_web_audio_engine"
+    ],
+    "5": [
+      "scripts_games",
+      "scripts_games_init",
+      "scripts_games_init_cleanup",
+      "scripts_games_init_syncscroll",
+      "scripts_games_init_typenextchar",
+      "scripts_games_initdnaheart",
+      "scripts_games_initmaze",
+      "scripts_games_initmaze_cellat",
+      "scripts_games_initmaze_draw",
+      "scripts_games_initmaze_drawsweater",
+      "scripts_games_initmaze_move",
+      "scripts_games_initmaze_reset",
+      "scripts_games_initmaze_reveal",
+      "scripts_games_initmaze_sethud",
+      "scripts_games_inittoken",
+      "scripts_games_inittoken_draw",
+      "scripts_games_render",
+      "scripts_games_result"
+    ],
+    "6": [
+      "scripts_main",
+      "scripts_main_animatecountdowntozero",
+      "scripts_main_clock",
+      "scripts_main_dateallowed",
+      "scripts_main_fmtdate",
+      "scripts_main_getdaysuntilchristmas",
+      "scripts_main_info",
+      "scripts_main_openfile",
+      "scripts_main_openwindow",
+      "scripts_main_progress",
+      "scripts_main_rendergrid",
+      "scripts_main_resetarchive",
+      "scripts_main_reveallastfile",
+      "scripts_main_syncstartheme",
+      "scripts_main_toast",
+      "scripts_main_updatecountdown"
+    ],
+    "7": [
+      "scripts_audio",
+      "scripts_audio_activetrack",
+      "scripts_audio_enabled",
+      "scripts_audio_ensure",
+      "scripts_audio_fallback",
+      "scripts_audio_scene",
+      "scripts_audio_setenabled",
+      "scripts_audio_sfx",
+      "scripts_audio_startambient",
+      "scripts_audio_stopambient",
+      "scripts_audio_stopnodes",
+      "scripts_audio_stoptrack",
+      "scripts_audio_tone"
+    ],
+    "8": [
+      "preview_server",
+      "preview_server_fs",
+      "preview_server_http",
+      "preview_server_mime",
+      "preview_server_path",
+      "preview_server_root",
+      "preview_server_server",
+      "ref_fs",
+      "ref_http",
+      "ref_path"
+    ],
+    "9": [
+      "scripts_paper",
+      "scripts_paper_applytheme",
+      "scripts_paper_build",
+      "scripts_paper_cleartimers",
+      "scripts_paper_finish",
+      "scripts_paper_later",
+      "scripts_paper_randomglyphs",
+      "scripts_paper_reset",
+      "scripts_paper_restore",
+      "scripts_paper_ritual"
+    ],
+    "10": [
+      "scripts_scenes",
+      "scripts_scenes_drawmoon",
+      "scripts_scenes_drawsummer",
+      "scripts_scenes_mount",
+      "scripts_scenes_mount_animate",
+      "scripts_scenes_rect",
+      "scripts_scenes_seededrandom",
+      "scripts_scenes_text"
+    ],
+    "11": [
+      "scripts_companions_activeday",
+      "scripts_companions_getcalendarday",
+      "scripts_companions_ispreviewactive",
+      "scripts_companions_loop",
+      "scripts_companions_refresh",
+      "scripts_companions_renderframe",
+      "scripts_companions_updatehud"
+    ],
+    "12": [
+      "assets_images_m101_galactic_core",
+      "assets_images_m101_image",
+      "assets_images_m101_infrared_composite",
+      "assets_images_m101_pinwheel_galaxy",
+      "assets_images_m101_spiral_arms",
+      "assets_images_m101_starfield"
+    ],
+    "13": [
+      "assets_poems_la_nuit_des_incompris_ames_sourdes",
+      "assets_poems_la_nuit_des_incompris_coeur_muet",
+      "assets_poems_la_nuit_des_incompris_poem",
+      "assets_poems_love_gamble_ace_of_hearts",
+      "assets_poems_love_gamble_poem",
+      "assets_poems_love_gamble_queen_dealer"
+    ],
+    "14": [
+      "scripts_envelope",
+      "scripts_envelope_build",
+      "scripts_envelope_open"
+    ],
+    "15": [
+      "scripts_data"
+    ]
+  },
+  "cohesion": {
+    "0": 0.17543859649122806,
+    "1": 0.11153846153846154,
+    "2": 0.2015810276679842,
+    "3": 0.1871345029239766,
+    "4": 0.1503267973856209,
+    "5": 0.21568627450980393,
+    "6": 0.275,
+    "7": 0.3076923076923077,
+    "8": 0.2,
+    "9": 0.4222222222222222,
+    "10": 0.5357142857142857,
+    "11": 0.38095238095238093,
+    "12": 0.4666666666666667,
+    "13": 0.3333333333333333,
+    "14": 1.0,
+    "15": 1.0
+  },
+  "gods": [
+    {
+      "id": "scripts_companions_px",
+      "label": "px()",
+      "degree": 44
+    },
+    {
+      "id": "scripts_games_initcosmos",
+      "label": "initCosmos()",
+      "degree": 42
+    },
+    {
+      "id": "scripts_companions_rect",
+      "label": "rect()",
+      "degree": 41
+    },
+    {
+      "id": "scripts_companions_vignette",
+      "label": "vignette()",
+      "degree": 27
+    },
+    {
+      "id": "scripts_companions_glow",
+      "label": "glow()",
+      "degree": 21
+    },
+    {
+      "id": "scripts_companions_motes",
+      "label": "motes()",
+      "degree": 17
+    },
+    {
+      "id": "scripts_companions_floorplane",
+      "label": "floorPlane()",
+      "degree": 15
+    },
+    {
+      "id": "scripts_games_initcosmos_draw",
+      "label": "draw()",
+      "degree": 15
+    },
+    {
+      "id": "scripts_companions_disc",
+      "label": "disc()",
+      "degree": 14
+    },
+    {
+      "id": "scripts_companions_line",
+      "label": "line()",
+      "degree": 13
+    }
+  ],
+  "surprises": [
+    {
+      "source": "Dependency-Free Architecture",
+      "target": "Vanilla JS Script Bundle",
+      "source_files": [
+        "README.md",
+        "index.html"
+      ],
+      "confidence": "INFERRED",
+      "relation": "rationale_for",
+      "why": "inferred connection - not explicitly stated in source; peripheral node `Dependency-Free Architecture` unexpectedly reaches hub `Vanilla JS Script Bundle`"
+    },
+    {
+      "source": "Le c\u0153ur muet (The Mute Heart)",
+      "target": "Fragile Ace of Hearts",
+      "source_files": [
+        "assets/poems/La nuit des incompris.txt",
+        "assets/poems/Love Gamble.txt"
+      ],
+      "confidence": "INFERRED",
+      "relation": "semantically_similar_to",
+      "why": "inferred connection - not explicitly stated in source; semantically similar concepts with no structural link"
+    },
+    {
+      "source": "save()",
+      "target": "stars()",
+      "source_files": [
+        "scripts/games.js",
+        "scripts/companions.js"
+      ],
+      "confidence": "INFERRED",
+      "relation": "indirect_call",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
+    {
+      "source": "loop()",
+      "target": "frame()",
+      "source_files": [
+        "scripts/games.js",
+        "scripts/starfield.js"
+      ],
+      "confidence": "INFERRED",
+      "relation": "indirect_call",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
+    {
+      "source": "Local Authorized MP3 Tracks",
+      "target": "Archive Track Audio Element",
+      "source_files": [
+        "README.md",
+        "index.html"
+      ],
+      "confidence": "INFERRED",
+      "relation": "shares_data_with",
+      "why": "inferred connection - not explicitly stated in source"
+    }
+  ],
+  "tokens": {
+    "input": 0,
+    "output": 0
+  }
+}

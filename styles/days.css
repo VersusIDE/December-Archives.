@@ -62,8 +62,196 @@
 }
 
 /* --- ciel personnel (jour 10) --- */
-.starfield {
-  height: 200px;
+
+.app-window.cosmos-window {
+  width: min(1120px, calc(100vw - 28px));
+  max-height: calc(100dvh - 18px);
+}
+
+.app-window.cosmos-window .window-content {
+  padding: 15px 18px 18px;
+}
+
+.cosmos-shell {
+  margin: 0 0 14px;
+}
+
+.cosmos-sky {
+  position: relative;
+  height: clamp(340px, 56dvh, 640px);
+  overflow: hidden;
+  border: 1px solid #2a5f79;
+  background: radial-gradient(ellipse at 50% 45%, #08202c 0%, #030b13 58%, #010508 100%);
+  box-shadow:
+    inset 0 0 80px rgba(0, 0, 0, 0.9),
+    0 0 26px rgba(70, 190, 220, 0.08);
+  touch-action: none;
+}
+
+.cosmos-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.cosmos-readout {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+  pointer-events: none;
+  font: 9px var(--mono);
+  letter-spacing: 0.14em;
+  color: #9fd3e4;
+  text-shadow: 0 0 8px #000, 0 0 2px #000;
+}
+
+.cosmos-legend {
+  position: absolute;
+  bottom: 9px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  pointer-events: none;
+  font: 8px var(--mono);
+  letter-spacing: 0.12em;
+  color: #7197a6;
+  text-shadow: 0 0 6px #000;
+}
+
+.cosmos-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cosmos-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.cosmos-dot.is-star {
+  background: #eaffff;
+  box-shadow: 0 0 6px #9fe9ff;
+}
+
+.cosmos-dot.is-dead {
+  background: #4a6268;
+}
+
+.cosmos-dot.is-nebula {
+  background: radial-gradient(circle, #ff9bd6, #6d5bff 70%, transparent);
+  box-shadow: 0 0 6px #b07bff;
+}
+
+.cosmos-dot.is-hole {
+  border: 1px solid #ffb466;
+  background: #000;
+  box-shadow: 0 0 5px #ffb466, inset 0 0 2px #ffb466;
+}
+
+.cosmos-log {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 30px;
+  max-height: 78px;
+  overflow: auto;
+  pointer-events: none;
+}
+
+.cosmos-log .result {
+  margin: 0;
+  padding: 8px 10px;
+  border-left: 2px solid #63c7dd;
+  background: rgba(4, 20, 27, 0.84);
+  color: #c6eef7;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.cosmos-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 11px 0 8px;
+}
+
+.window-content .cosmos-controls button {
+  margin: 0;
+  padding: 9px 15px;
+  border: 1px solid #35687d;
+  background: #061520;
+  color: #9fc9d6;
+  font: 10px var(--mono);
+  letter-spacing: 0.1em;
+  transition: background 0.18s, border-color 0.18s, color 0.18s, box-shadow 0.18s;
+}
+
+.window-content .cosmos-controls button:hover {
+  border-color: #63a8c1;
+  background: #0b2231;
+  color: #ecfbff;
+}
+
+.window-content .cosmos-controls button[data-cosmos-mode="add"].active {
+  border-color: #73e6c0;
+  background: #0b2b28;
+  color: #d9fff2;
+  box-shadow: 0 0 16px rgba(110, 240, 200, 0.22);
+}
+
+.window-content .cosmos-controls button[data-cosmos-mode="kill"].active {
+  border-color: #e08c84;
+  background: #2a1111;
+  color: #ffd9d2;
+  box-shadow: 0 0 16px rgba(255, 120, 100, 0.2);
+}
+
+.cosmos-status {
+  min-height: 15px;
+  margin: 0 !important;
+  font-size: 9px !important;
+  line-height: 1.7 !important;
+  letter-spacing: 0.12em;
+  color: #6f97a7 !important;
+}
+
+@media (max-width: 760px) {
+  .app-window.cosmos-window {
+    width: calc(100vw - 12px);
+  }
+
+  .app-window.cosmos-window .window-content {
+    padding: 11px;
+  }
+
+  .cosmos-sky {
+    height: clamp(280px, 46dvh, 430px);
+  }
+
+  .cosmos-readout {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-size: 8px;
+  }
+
+  .cosmos-legend {
+    display: none;
+  }
+
+  .window-content .cosmos-controls button {
+    flex: 1 1 auto;
+    padding: 8px 10px;
+    font-size: 9px;
+  }
 }
 
 /* --- bougies (jour 14) --- */
@@ -362,4 +550,86 @@
   .moon-phase {
     gap: 12px;
   }
+}
+
+/* =====================================================
+   JOUR 12 — DNA HEART
+   Un cœur de particules, adapté de github.com/chrizzDev06/DNA-HEART
+===================================================== */
+
+.dna-heart {
+  margin: 4px 0 14px;
+}
+
+.dna-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid #315b40;
+  background: #030805;
+}
+
+.dna-caption {
+  margin: 9px 0 0 !important;
+  text-align: center;
+}
+
+/* --- thème étoilé ------------------------------------------ */
+
+.star-theme .dna-canvas {
+  border-color: #24466f;
+  background: #030a16;
+}
+
+/* --- thème papier ------------------------------------------ */
+
+.paper-theme .dna-canvas {
+  border: 2px solid #c9b48f;
+  background: #fffdf6;
+}
+
+.paper-theme .dna-caption {
+  font-family: var(--mono);
+  color: #9a8b70;
+}
+
+/* --- confirmation de reset ---------------------------------- */
+.reset-confirm {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid #6e2f2a;
+  border-left: 3px solid #b5483f;
+  background: #180d0c;
+}
+
+#resetProgress[hidden],
+.reset-confirm[hidden] {
+  display: none;
+}
+
+.reset-confirm .micro {
+  margin: 0 0 10px;
+  color: #d9a39b;
+}
+
+.reset-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reset-confirm-actions button {
+  margin: 0;
+}
+
+.reset-confirm #resetConfirmYes {
+  border-color: #a8544c;
+  background: #2a1111;
+  color: #ffd9d2;
+}
+
+.reset-confirm #resetConfirmYes:hover {
+  border-color: #e08c84;
+  background: #3a1715;
 }
