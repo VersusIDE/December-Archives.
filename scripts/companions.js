@@ -1681,10 +1681,10 @@
   };
 
   const NAMES = [
-    "WAITING", "BEGINNING", "LAUNCH", "BOUQUET", "BACKROOMS", "TOKEN",
-    "POEM", "GALAXY", "MOON", "EARTH", "COSMOS", "SUMMER", "AURA",
-    "ORBITS", "TEN YEARS", "ASMR", "GAMBLE", "QUESTION", "OBSERVATION",
-    "SIGNAL", "MILKY WAY", "MEMORY", "COORDINATES", "ACCESS", "THE END"
+    "", "", "", "", "", "",
+    "", "", "", "", "", "", "",
+    "", "", "", "", "", "",
+    "", "", "", "", "", ""
   ];
 
   // -------------------------------------------------------------------------

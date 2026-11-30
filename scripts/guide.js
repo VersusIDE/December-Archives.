@@ -15,9 +15,9 @@
       name: "V // GARDIEN DE L'ARCHIVE",
       text:
         "Salut, moi c'est V. Je vis dans cette archive et j'en garde les fichiers. " +
-        "Ce site est un calendrier de l'avent personnel : 24 fichiers, comme 24 petites portes, " +
+        "Ce site est un calendrier de l'avent personnel : 24 fichiers, comme 24 petites cases, " +
         "à ouvrir du 1er au 24 décembre. Le concept est simple : un vieux bureau connecté, " +
-        "des souvenirs, et beaucoup de choses un peu trop classifiées."
+        "des petits jeux, animations et plus !"
     },
     {
       target: "#countdownTitle",
@@ -37,17 +37,18 @@
     },
     {
       target: "#companionWidget",
-      name: "MA FAMILLE PIXEL",
+      name: "PERSONNAGES",
       text:
-        "Dans cette petite fenêtre vivent deux compagnons. Ils ont une animation différente chaque jour " +
-        "et changent d'ambiance avec les fichiers. Clique dessus pour leur dire bonjour."
+        "Dans cette petite fenêtre vivent deux personnages. Ils font quelque chose de différent chaque jour " +
+        "et changent d'ambiance avec les fichiers. Clique dessus pour leur dire bonjour." +
+        "(L'animation pour leur dire bonjour marche pas trop... Le développeur a pas vraiment eu le temps de la finir.)"
     },
     {
       target: "#aboutButton",
       name: "LES BOUTONS DU BUREAU",
       text:
         "En bas : ABOUT pour l'idée générale, PROGRESS pour ton avancement (tout reste sur cet appareil) " +
-        "et AUDIO pour le son. Et quand le 24 s'ouvre, le décor devient papier : je change de style avec lui. " +
+        "et AUDIO pour le son." +
         "Tu peux me recliquer dans le coin si tu veux refaire le tour."
     }
   ];

@@ -57,8 +57,7 @@
           </div>
 
           <p>
-            Une séquence retrouvée dans l'archive, redessinée point par point.
-            Regarde la fusée quitter la Terre.
+            V : Hey, la fusée décolle ! On aura d'autres enregistrements de son voyage au fil des jours.
           </p>
 
           <p class="micro">
@@ -76,7 +75,7 @@
           <div class="ascii-scene" data-ascii="bouquet"></div>
 
           <p>
-            Des fleurs qui ne fanent pas. Livraison 100 % ASCII,
+            Des fleurs qui ne fanent pas (mais un peu moins belles).
             aucun arrosage nécessaire.
           </p>
 
@@ -97,15 +96,15 @@
       case "backrooms":
         return wrap(`
           <p>
-            Tu es dans un couloir plongé dans le noir. Tu ne vois que
+            Hé, Ton personnage est bloqué dans les Backrooms ! Tu ne vois que
             ce qui t'entoure. Il fait un froid glacial dehors :
             la sortie ne s'ouvrira pas tant que tu n'auras pas retrouvé
-            ton pull noir. Déplace-toi avec les flèches ou ZQSD.
+            le pull des backrooms !. Déplace-toi avec les flèches ou ZQSD.
           </p>
 
           <div class="game-hud">
             <span id="${id}-steps">STEPS: 0</span>
-            <span id="${id}-pull">PULL NOIR: NON</span>
+            <span id="${id}-pull">PULL DES BACKROOMS: NON</span>
             <span id="${id}-exit">EXIT: LOCKED</span>
           </div>
 
@@ -191,9 +190,10 @@
           <div class="lunar-log">
             <p class="micro">JOURNAL LUNAIRE // ENTRÉE 008</p>
             <ul>
-              <li>Quelque part, quelqu'un regarde exactement la même lune.</li>
-              <li>Elle ne montre qu'une seule face à l'humanité depuis toujours, et personne ne s'en lasse.</li>
-              <li>Alors on peut bien s'arrêter un peu. Juste un peu.</li>
+              <li>Quand je regarde la Lune, je suis toujours fasciné par la même chose</li>
+              <li>La Lune, peu importe l'époque, n'a toujours montré qu'une seule face à l'humanité.</li>
+              <li>L'Homme d'il y a 2000 ans, comme celui d'aujourdhui voient exactemer la même chose:
+              juste pas de la même manière.</li>
             </ul>
           </div>
 
@@ -230,8 +230,8 @@
             </div>
 
             <p>
-              Pense à activer le son en bas de la page avant
-              d'activer la musique :).
+              Ici tu peux voir l'avancée du cycle de la Lune en temps réel !
+              Hésite pas à y revenir !
             </p>
 
             <button data-scene="moon">
@@ -259,8 +259,8 @@
           </div>
 
           <p>
-            La Terre tourne sur son axe incliné. Les continents glissent
-            de la lumière du jour vers les lumières des villes.
+            Tu penses que de là haut, on voit les lumières s'éteindrent et s'allumer
+            au fur et à mesure du mouvemement de la Terre ?
           </p>
 
           <p class="micro">
@@ -329,8 +329,8 @@
           </h2>
 
           <p>
-            Un signal estival intercepté au milieu de décembre.
-            Oui, je larp l'hiver.
+            Oui, c'est une musique d'été. Je larp l'hiver si je veux.
+            Pas grand chose aujourd'hui, profite juste de ta journée.
           </p>
 
           <button data-scene="summer">
@@ -392,7 +392,8 @@
 
           <p>
             Un petit système solaire, sept planètes sur des orbites
-            elliptiques inclinées autour d'un soleil bouillonnant.
+            elliptiques inclinées autour d'un soleil.
+            Il a l'air si grand, mais il est si petit comparé à l'univers.
           </p>
 
           <p class="micro">
@@ -455,7 +456,8 @@
 
           <textarea
             id="${id}-answer"
-            placeholder="Ce que tu préfères dans l'espace, l'univers, la cosmologie…"
+            placeholder="Dis, qu'est-ce que tu préfères à propos de la cosmologie,
+            des étoiles, de l'espace etc. ?"
           ></textarea>
 
           <button data-save-question>
@@ -553,7 +555,7 @@
 
 
       // --------------------------------------------------------
-      // SKATING COORDINATES
+      // OBSERVATORY COORDINATES
       // --------------------------------------------------------
 
       case "coordinates":
@@ -568,15 +570,16 @@
 
             <div class="coordinate-copy">
               <span class="coord-label">DESTINATION</span>
-              <strong>ICE / SKATES / DECEMBER</strong>
+              <strong>CIEL / BEAU / NUIT</strong>
               <span class="coord-label">STATUT</span>
-              <span>Sortie en préparation</span>
-              <span class="stamp">EN ATTENTE DE CONFIRMATION</span>
+              <span>Voici un indice pour le contenu du dernier jour !</span>
+              <span class="stamp">Si t'arrives pas à savoir ce que c'est, ça m'arrange.
+              Je veux garder l'effet de surprise mais on tease un peu.</span>
             </div>
           </div>
 
           <p class="micro">
-            COORDONNÉES PARTIELLES // L'HEURE N'EST PAS ENCORE FIXÉE
+            COORDONNÉES PARTIELLES //
           </p>
         `);
 
@@ -593,7 +596,7 @@
           </p>
 
           <div class="verify-row">
-            <label for="${id}-q1">01. Quel objet a permis de sortir du couloir ?</label>
+            <label for="${id}-q1">01. Quel objet a permis de sortir des backrooms ?</label>
             <input id="${id}-q1" data-q="pull" placeholder="TA RÉPONSE" autocomplete="off">
           </div>
 
@@ -603,7 +606,7 @@
           </div>
 
           <div class="verify-row">
-            <label for="${id}-q3">03. Quel réseau relie tous les fichiers ?</label>
+            <label for="${id}-q3">03. WELCOME TO THE ... ?</label>
             <input id="${id}-q3" data-q="wired" placeholder="TA RÉPONSE" autocomplete="off">
           </div>
 
@@ -628,17 +631,18 @@
             <p class="paper-eyebrow">DOSSIER 024 // DERNIÈRE PAGE</p>
 
             <h2 class="paper-title">
-              Ça te dirait qu'on aille à la patinoire ensemble ?
+              Toi et moi à l'observatoire, sous les étoiles, ça te tente ?
             </h2>
 
             <p>
-              Bon, après toutes ces archives,
-              je pense qu'il serait temps d'en créer une nouvelle.
+              J'espère que tu as aimé le calendrier !
+              Maintenant, j'aimerais qu'on parle plus,
+              pas juste derrière un écran.
             </p>
 
             <p>
-              Promis, ce dossier ne contient aucun piège.
-              Enfin, normalement.
+              (Je voulais t'inviter à la patinoire à la base, mais elle est fermée..
+              Mais l'observatoire est ouvert, et c'est plus original.)
             </p>
 
             <div class="paper-doodles" aria-hidden="true">
@@ -653,7 +657,7 @@
               </svg>
             </div>
 
-            <p class="paper-sign">fin de l'archive // début de quelque chose</p>
+            <p class="paper-sign">fin de l'archive // début de quelque chose, si tu veux bien bien sûr.</p>
           </div>
 
           <p class="micro">
@@ -902,13 +906,13 @@
 
       // Une famille de mots-clés → une réplique de V.
       const TOPICS = [
-        { test: /trou.{0,4}noir|singularite|horizon des evenements/, reply: "Bien sûr. Ce qui avale la lumière et ne s'excuse jamais." },
-        { test: /etoile|constellation|supernova|nebuleuse|soleil/, reply: "Des soleils qui brûlent pour personne. Tu trouves ça beau. Moi aussi." },
+        { test: /trou.{0,4}noir|singularite|horizon des evenements/, reply: "Bien sûr. C'est une chose si destructrice, mais si belle et intrigante." },
+        { test: /etoile|constellation|supernova|nebuleuse|soleil/, reply: "Des soleils qui brûlent pour personne. Moi aussi, je trouve ça beau." },
         { test: /galaxie|voie lactee|andromede|m101|moulinet/, reply: "Des milliards d'étoiles, et c'est celle-là qui te plaît. Je note." },
-        { test: /planete|saturne|jupiter|mars|venus|mercure|lune|anneau/, reply: "Celles qui tournent sans jamais se toucher. C'est déjà une bonne raison." },
+        { test: /planete|saturne|jupiter|mars|venus|mercure|lune|anneau/, reply: "Des planètes qui te tournent autour d'une certaine manière. quelqu'un va être jaloux." },
         { test: /temps|big.{0,4}bang|origine|expansion|infini|cosmolog|relativite/, reply: "La seule chose que l'univers fabrique sans arrêt et ne rend jamais." },
-        { test: /voyage|fusee|astronaute|gravite|orbite|apesanteur|navette/, reply: "On avance déjà à 107 000 km/h sans bouger. Toi, tu en veux plus." },
-        { test: /vide|silence|nuit/, reply: "Personne ne le choisit, et pourtant il tient tout le reste debout." }
+        { test: /voyage|fusee|astronaute|gravite|orbite|apesanteur|navette/, reply: "On avance déjà à 107 000 km/h sans bouger grâce à la Terre. Toi, tu en veux plus." },
+        { test: /vide|silence|nuit/, reply: "C'est rare de choisir ça, mais c'est paisible. T'es originale, tu sais ?" }
       ];
 
       const flatText = (value) => value.replace(/\s+/g, " ").trim();
@@ -970,9 +974,9 @@
     const NOTE_REPLIES = [
       "C'est vrai. Tu mets les gens à l'aise. Même moi. Et je ne suis pas vraiment là.",
       "J'ai vérifié le dossier : c'est la seule note qui ne soit pas classée. Je comprends pourquoi.",
-      "Tu veux mon avis ? Tu ouvres un calendrier de l'avent en novembre. Ça en dit déjà long sur toi.",
-      "Je ne sais pas recevoir un compliment. Alors je le garde, et je ne dis rien.",
-      "Observation acceptée. Je la range avec les étoiles : elle prend de la place, mais elle est à sa place."
+      "Tu veux mon avis ? Tu à continuer d'ouvrir ce calendrier jusque là. Soit t'es vraiment sympa, soit le développeur devrait être flatté.",
+      "C'est bientôt Noël. C'est quoi ton cadeau de rêve ? Moi ce serait des cookies (V fait des mauvais jeux de mots parfois).",
+      "Observation acceptée. Je la range avec les étoiles."
     ];
 
     let noteReplyIndex = 0;

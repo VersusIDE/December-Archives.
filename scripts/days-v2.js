@@ -67,11 +67,11 @@
           <p class="v-intro-hello">${greeting}</p>
           <p class="v-intro-explain">
             Moi c'est <strong>V</strong>, je garde cette archive. Quelqu'un a passé
-            un paquet de nuits à fabriquer ce calendrier pour ${who} :
+            un paquet de nuits à fabriquer ce calendrier pour toi :
             24 fichiers, un par jour, du 1er au 24 décembre. Des souvenirs,
             des jeux, des poèmes, et deux ou trois choses beaucoup trop
-            classifiées. Je ne dirai pas qui c'est. Disons juste que cette
-            personne te connaît bien.
+            inutiles, mais un peu stylées. Je ne dirai pas qui l'a fait !
+            mais en tout cas je sais que c'est pour <span class="v-intro-name">${who}</span>. 
           </p>
         </div>
       </div>
@@ -127,7 +127,7 @@
       <div id="${id}-out"></div>
 
       <p class="micro">
-        SYNTHETIC SOUND / NO RECORDING / NO SOUND AT ALL
+        Qui fait ça, sérieusement...?
       </p>
     </div>`;
   }
@@ -264,9 +264,9 @@
             stateEl.textContent = "JETON: RÉCUPÉRÉ";
           }
 
-          feedback("JETON RÉCUPÉRÉ. VICTOIRE ROYALE. +1 ARCHIVE.");
+          feedback("JETON RÉCUPÉRÉ. +1 ARCHIVE.");
           window.ArchiveAudio?.sfx?.("success");
-          window.ArchiveV?.say("Le token is real. Tu l'as trouvé.");
+          window.ArchiveV?.say("The token is real. Tu l'as trouvé ! (Attends, y'a pas de boutique..?");
           return;
         }
 
@@ -373,7 +373,7 @@
 
       feedback("TRADUCTION INSTABLE. CE N'EST PAS ENCORE ÇA.");
       window.ArchiveAudio?.sfx?.("error");
-      window.ArchiveV?.say("... non. Écoute le rythme, pas les lettres.");
+      window.ArchiveV?.say("Il suffit d'une recherce google tu sais ?");
     };
 
     check.addEventListener("click", solve);
@@ -387,7 +387,7 @@
 
     hintButton?.addEventListener("click", () => {
       if (hintIndex >= hints.length) {
-        feedback("Plus d'indice. Il reste toi et le message.");
+        feedback("Plus d'indices disponibles. Il faut réfléchir un peu.");
         return;
       }
 
