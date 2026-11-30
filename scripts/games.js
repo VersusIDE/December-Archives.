@@ -661,11 +661,11 @@
               </svg>
             </div>
 
-            <p class="paper-sign">fin de l'archive // début de quelque chose, si tu veux bien bien sûr.</p>
+            <p class="paper-sign">fin de l'archive //</p>
           </div>
 
           <p class="micro">
-            END OF ARCHIVE // BEGINNING OF SOMETHING
+            END OF ARCHIVE // BEGINNING OF SOMETHING ELSE (maybe)
           </p>
         `);
 
