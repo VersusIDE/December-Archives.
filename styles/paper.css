@@ -720,15 +720,6 @@ body.paper-theme {
   background: linear-gradient(#ffe6a8, #e0a45e);
 }
 
-.paper-theme .memory-card {
-  border: 2px solid #d9c9a8;
-  background: #fffaf0;
-}
-
-.paper-theme .memory-card small {
-  color: #9a8b70;
-}
-
 .paper-theme .coordinate-map {
   border-color: #d9c9a8;
   background:

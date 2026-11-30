@@ -374,61 +374,6 @@
   font-size: 10px;
 }
 
-/* --- souvenirs (jour 21) --- */
-.memory-form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 12px 0;
-}
-
-.memory-form input {
-  flex: 1 1 180px;
-  min-width: 180px;
-  margin: 0;
-}
-
-.memory-board {
-  display: grid;
-  gap: 10px;
-  margin: 12px 0 4px;
-}
-
-.memory-card {
-  position: relative;
-  padding: 12px 14px 10px;
-  border: 1px solid #2c5a3f;
-  background: #07130d;
-  transform: rotate(-0.6deg);
-}
-
-.memory-card:nth-child(even) {
-  transform: rotate(0.7deg);
-  background: #08160f;
-}
-
-.memory-card::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: -6px;
-  width: 44px;
-  height: 12px;
-  margin-left: -22px;
-  border: 1px solid rgba(140, 200, 160, 0.2);
-  background: rgba(120, 180, 140, 0.22);
-}
-
-.memory-card p {
-  margin: 0 0 6px;
-}
-
-.memory-card small {
-  font: 9px var(--mono);
-  letter-spacing: 0.16em;
-  color: #63816d;
-}
-
 /* --- coordonnées (jour 22) --- */
 .coordinate-card {
   display: grid;
