@@ -527,29 +527,21 @@
         return wrap(`
           <p>${esc(f.body)}</p>
 
-          <div class="capsule-grid">
-            <button type="button" class="capsule" data-capsule="heure" aria-pressed="false">
-              <span class="capsule-name">UNE HEURE</span>
-              <span class="capsule-text">Une heure qui n'existe pas encore. Tu décides quand elle commence.</span>
-            </button>
-
-            <button type="button" class="capsule" data-capsule="signal" aria-pressed="false">
-              <span class="capsule-name">UN SIGNAL</span>
-              <span class="capsule-text">Un signal perdu qui cherche encore quelqu'un. Il tient dans une poche.</span>
-            </button>
-
-            <button type="button" class="capsule" data-capsule="etoile" aria-pressed="false">
-              <span class="capsule-name">UNE ÉTOILE MORTE</span>
-              <span class="capsule-text">Une étoile éteinte dont la lumière est toujours en route.</span>
-            </button>
+          <div class="v-meet-invite">
+            <span class="v-avatar">
+              <span class="v-antenna" aria-hidden="true"></span>
+              <span class="v-face" aria-hidden="true"><i></i><i></i></span>
+            </span>
+            <span class="v-meet-invite-copy">
+              <strong>V</strong>
+              <span>Il n'a rien sorti de la réserve, cette fois. Il t'attend, au milieu de l'archive.</span>
+            </span>
           </div>
 
-          <div class="capsule-kept" id="${id}-kept" hidden></div>
-
-          <div id="${id}-out"></div>
+          <button type="button" data-v-meet>ÉCOUTER V</button>
 
           <p class="micro">
-            CAPSULE // UN SEUL OBJET, CELUI QUE TU GARDES
+            SIGNAL PERSONNEL // FILE 021 // V ATTEND
           </p>
         `);
 
@@ -1166,98 +1158,40 @@
 
 
     // ----------------------------------------------------------
-    // DAY 21 — CAPSULE (jour 21)
-    //   - V propose trois objets, un seul peut être gardé
-    //   - le choix est mémorisé et V le commente à la réouverture
+    // DAY 21 — V PARLE (jour 21)
+    //   - V apparaît au milieu de l'écran une fois le fichier ouvert
+    //   - le bouton de la fenêtre permet de le réentendre
     // ----------------------------------------------------------
 
-    const capsuleGrid = el.querySelector(".capsule-grid");
+    const meetButton = el.querySelector("[data-v-meet]");
 
-    if (capsuleGrid) {
+    if (meetButton) {
 
-      const CAPSULE_KEY = "december-capsule";
+      const MEET_LINES = [
+        "Tu sais, c'est un petit site fait exprès pour toi donc peu de gens viennent me voir. On se sent un peu seul ici.",
+        "On va se revoir hein ?",
+        "Le site sera bientôt hors d'usage mais, si tu réussis à convaincre le développeur d'en faire d'autres on pourra se revoir, tous les ans !"
+      ];
 
-      const CAPSULES = {
-        heure: {
-          name: "UNE HEURE",
-          comment: "Une heure. Bon choix : c'est la seule chose qui ne se vole pas sans qu'on la donne."
-        },
-        signal: {
-          name: "UN SIGNAL",
-          comment: "Le signal. Je savais que tu prendrais celui qui ne sert à rien et qui continue quand même."
-        },
-        etoile: {
-          name: "UNE ÉTOILE MORTE",
-          comment: "L'étoile morte. Sa lumière arrive encore. Toi aussi, tu arrives encore."
+      const openMeet = () => {
+
+        if (!window.ArchiveV?.meet) {
+          return;
         }
-      };
 
-      const capsuleButtons = [...capsuleGrid.querySelectorAll("[data-capsule]")];
-      const keptBlock = document.getElementById(`${id}-kept`);
-
-      const showKept = (key, comment) => {
-
-        capsuleButtons.forEach((button) => {
-
-          const chosen = button.dataset.capsule === key;
-
-          button.setAttribute("aria-pressed", chosen ? "true" : "false");
-          button.disabled = !chosen;
-
+        window.ArchiveV.meet(MEET_LINES, {
+          onEnd: () => meetButton.focus({ preventScroll: true })
         });
-
-        if (keptBlock) {
-          keptBlock.innerHTML = `<strong>CAPSULE SCELLÉE // ${esc(CAPSULES[key].name)}</strong><br>${esc(comment)}`;
-          keptBlock.hidden = false;
-        }
 
       };
 
-      let keptCapsule = null;
+      meetButton.addEventListener("click", openMeet);
 
-      try {
-        keptCapsule = localStorage.getItem(CAPSULE_KEY);
-      } catch (error) {
-        keptCapsule = null;
-      }
+      const meetTimer = setTimeout(openMeet, 600);
 
-      if (keptCapsule && CAPSULES[keptCapsule]) {
-
-        showKept(keptCapsule, CAPSULES[keptCapsule].comment);
-        window.ArchiveV?.say(CAPSULES[keptCapsule].comment);
-
-      }
-
-      capsuleButtons.forEach((button) => {
-
-        button.addEventListener("click", () => {
-
-          // Un seul objet peut être gardé, définitivement.
-          if (keptCapsule) {
-            return;
-          }
-
-          const key = button.dataset.capsule;
-
-          if (!CAPSULES[key]) {
-            return;
-          }
-
-          keptCapsule = key;
-
-          try {
-            localStorage.setItem(CAPSULE_KEY, key);
-          } catch (error) {
-            /* le choix reste affiché pour cette visite */
-          }
-
-          showKept(key, CAPSULES[key].comment);
-          out(`<strong>CAPSULE SCELLÉE.</strong><br>V garde « ${esc(CAPSULES[key].name)} ».`);
-          window.ArchiveV?.say(CAPSULES[key].comment);
-          window.ArchiveAudio.sfx("success");
-
-        });
-
+      el.querySelector(".window-close")?.addEventListener("click", () => {
+        clearTimeout(meetTimer);
+        window.ArchiveV?.closeMeet?.();
       });
 
     }

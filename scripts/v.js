@@ -147,7 +147,8 @@
       line.className = "v-meet-line";
       line.textContent = lines[index];
       list.appendChild(line);
-      requestAnimationFrame(() => line.classList.add("is-in"));
+      void line.offsetWidth; // force le style initial avant la transition
+      line.classList.add("is-in");
 
       const last = index === lines.length - 1;
 
