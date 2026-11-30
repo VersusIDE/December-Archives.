@@ -125,6 +125,11 @@
             <button data-reset="maze">RESET</button>
           </div>
 
+          <div class="maze-v" hidden>
+            <strong>V</strong>
+            <span></span>
+          </div>
+
           <div id="${id}-out"></div>
         `);
 
@@ -1310,6 +1315,8 @@
     let hasSweater;
     let seen;      // cases déjà explorées (mémoire)
     let items;     // le pull est retiré une fois ramassé
+    let visits;    // passages par case
+    let backtracks; // allers-retours comptés pour V
 
     function cellAt(x, y) {
       return grid[y]?.[x];
@@ -1360,10 +1367,47 @@
       hasSweater = false;
       seen = new Set();
       items = { sweater: true };
+      visits = new Map([["1,1", 1]]);
+      backtracks = 0;
+
+      const vBlock = el.querySelector(".maze-v");
+
+      if (vBlock) {
+        vBlock.hidden = true;
+      }
 
       reveal();
       result(`${id}-out`, "");
       draw();
+
+    }
+
+    // V commente les allers-retours : un retour sur une case déjà
+    // parcourue est compté, et V n'intervient qu'à quelques paliers.
+    const BACKTRACK_LINES = [
+      { at: 1, text: "Demi-tour. Le couloir ne t'en veut pas." },
+      { at: 4, text: "Quatre retours. J'ai compté. Je compte toujours." },
+      { at: 9, text: "Neuf. Tu explores, ou tu hésites ?" },
+      { at: 16, text: "Seize. Je te dessinerais bien un plan, mais ce serait tricher." }
+    ];
+
+    function commentBacktrack() {
+
+      const line = BACKTRACK_LINES.find((entry) => entry.at === backtracks);
+
+      if (!line) {
+        return;
+      }
+
+      const block = el.querySelector(".maze-v");
+      const copy = block?.querySelector("span");
+
+      if (!block || !copy) {
+        return;
+      }
+
+      copy.textContent = line.text;
+      block.hidden = false;
 
     }
 
@@ -1540,6 +1584,17 @@
 
       player = { x: nextX, y: nextY };
       steps++;
+
+      const key = `${player.x},${player.y}`;
+      const previousVisits = visits.get(key) || 0;
+
+      visits.set(key, previousVisits + 1);
+
+      // Retour sur une case déjà vue : V le remarque (jamais bloquant).
+      if (previousVisits > 0 && target !== "E") {
+        backtracks++;
+        commentBacktrack();
+      }
 
       reveal();
 
