@@ -523,7 +523,19 @@
       // NEW MEMORY
       // --------------------------------------------------------
 
-      case "newmemory":
+      case "newmemory": {
+        let userName = "";
+
+        try {
+          userName = (localStorage.getItem("december-user") || "").trim();
+        } catch (error) {
+          userName = "";
+        }
+
+        const hello = userName
+          ? `"Hey ${esc(userName)}! Bonne journée ?"`
+          : '"Hey ! Bonne journée ?"';
+
         return wrap(`
           <p>${esc(f.body)}</p>
 
@@ -534,7 +546,7 @@
             </span>
             <span class="v-meet-invite-copy">
               <strong>V</strong>
-              <span>"Hey ${userName}! Bonne journée ?"</span>
+              <span>${hello}</span>
             </span>
           </div>
 
@@ -544,6 +556,7 @@
             SIGNAL PERSONNEL // FILE 021 // V ATTEND
           </p>
         `);
+      }
 
 
       // --------------------------------------------------------
