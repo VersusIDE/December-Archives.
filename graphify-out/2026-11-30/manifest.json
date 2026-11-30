@@ -1,0 +1,212 @@
+{
+  ".preview-server.js": {
+    "mtime": 1795708626.9890718,
+    "seen": 1795896975.4860487,
+    "ast_hash": "0a2339802702f11968d7f62d27ba628d",
+    "semantic_hash": "0a2339802702f11968d7f62d27ba628d"
+  },
+  "scripts/ascii.js": {
+    "mtime": 1795643480.454219,
+    "seen": 1795896975.4860487,
+    "ast_hash": "8f8e5a9e2a54070477481ac682571a5d",
+    "semantic_hash": "8f8e5a9e2a54070477481ac682571a5d"
+  },
+  "scripts/audio.js": {
+    "mtime": 1795728540.2049973,
+    "seen": 1795896975.4860487,
+    "ast_hash": "44c27fa9c99bcecadf0e73840f951c1d",
+    "semantic_hash": "44c27fa9c99bcecadf0e73840f951c1d"
+  },
+  "scripts/data.js": {
+    "mtime": 1795975394.815591,
+    "seen": 1795980908.694845,
+    "ast_hash": "8998972849e5489f961af53e42cef134",
+    "semantic_hash": "8998972849e5489f961af53e42cef134"
+  },
+  "scripts/games.js": {
+    "mtime": 1795978584.3613112,
+    "seen": 1795980908.694845,
+    "ast_hash": "a7d0a496b652fadf3c90d067207e4d44",
+    "semantic_hash": "a7d0a496b652fadf3c90d067207e4d44"
+  },
+  "scripts/main.js": {
+    "mtime": 1795978499.379756,
+    "seen": 1795980908.694845,
+    "ast_hash": "842c0e8c0a471e6ea1e8289c99565575",
+    "semantic_hash": "842c0e8c0a471e6ea1e8289c99565575"
+  },
+  "scripts/scenes.js": {
+    "mtime": 1795639448.3810184,
+    "seen": 1795896975.4860487,
+    "ast_hash": "5e5231da9df71f4a08fee492873c3962",
+    "semantic_hash": "5e5231da9df71f4a08fee492873c3962"
+  },
+  "styles/ascii.css": {
+    "mtime": 1795726853.2570443,
+    "seen": 1795896975.4860487,
+    "ast_hash": "a188f4194b75dbc3b0cf7396dc71860a",
+    "semantic_hash": "a188f4194b75dbc3b0cf7396dc71860a",
+    "ast_empty": true
+  },
+  "styles/main.css": {
+    "mtime": 1795967255.1113763,
+    "seen": 1795980908.694845,
+    "ast_hash": "d0c2bfdc70fede720d131d9ffa948769",
+    "semantic_hash": "d0c2bfdc70fede720d131d9ffa948769",
+    "ast_empty": true
+  },
+  "README.md": {
+    "mtime": 1795898252.6006918,
+    "seen": 1795898919.1464107,
+    "ast_hash": "9b202a4a5c6b30aac45f101dfdaf241f",
+    "semantic_hash": "9b202a4a5c6b30aac45f101dfdaf241f"
+  },
+  "assets/poems/La nuit des incompris.txt": {
+    "mtime": 1795723162.6425016,
+    "seen": 1795896975.4860487,
+    "ast_hash": "9a3f441d70b37d22deb7fb5ed7ae9f8b",
+    "semantic_hash": "9a3f441d70b37d22deb7fb5ed7ae9f8b"
+  },
+  "assets/poems/Love Gamble.txt": {
+    "mtime": 1795728247.3630419,
+    "seen": 1795896975.4860487,
+    "ast_hash": "95bea36bf448cc0578a2cb1c2ae6325d",
+    "semantic_hash": "95bea36bf448cc0578a2cb1c2ae6325d"
+  },
+  "index.html": {
+    "mtime": 1795898413.3400888,
+    "seen": 1795898919.1464107,
+    "ast_hash": "6933c87314aac87ebdbf019fd54422d4",
+    "semantic_hash": "6933c87314aac87ebdbf019fd54422d4"
+  },
+  "assets/images/m101.jpg": {
+    "mtime": 1795639448.0114536,
+    "seen": 1795896975.4860487,
+    "ast_hash": "12f8d022e05fdb3fabefda307f0f60d6",
+    "semantic_hash": "12f8d022e05fdb3fabefda307f0f60d6"
+  },
+  "assets/music/Waltz for the Dead Clown.mp3": {
+    "mtime": 1795728397.857406,
+    "seen": 1795896975.4860487,
+    "ast_hash": "365986173706d0b82d6fc51c40acfbf7",
+    "semantic_hash": "365986173706d0b82d6fc51c40acfbf7"
+  },
+  "assets/music/diminished chords are cooler than I thought 0.mp3": {
+    "mtime": 1795724603.9637077,
+    "seen": 1795896975.4860487,
+    "ast_hash": "2576570a72e2a0153c33eb051ac06a38",
+    "semantic_hash": "2576570a72e2a0153c33eb051ac06a38"
+  },
+  "assets/music/fly-me-to-the-moon.mp3": {
+    "mtime": 1795639448.0659642,
+    "seen": 1795896975.4860487,
+    "ast_hash": "1620af55d0b8aae543f5cb7d3213ae8e",
+    "semantic_hash": "1620af55d0b8aae543f5cb7d3213ae8e"
+  },
+  "assets/music/i think about you not thinking about me.mp3": {
+    "mtime": 1795724448.2683814,
+    "seen": 1795896975.4860487,
+    "ast_hash": "49db2ba53481c0824ae6ddfd95416cef",
+    "semantic_hash": "49db2ba53481c0824ae6ddfd95416cef"
+  },
+  "assets/music/making a song with only free instruments.mp3": {
+    "mtime": 1795725108.307259,
+    "seen": 1795896975.4860487,
+    "ast_hash": "ef98d527bd88f4bd5d197c292e3c0fec",
+    "semantic_hash": "ef98d527bd88f4bd5d197c292e3c0fec"
+  },
+  "assets/music/otsukare-summer.mp3": {
+    "mtime": 1795639448.3480086,
+    "seen": 1795896975.4860487,
+    "ast_hash": "857f6d6048398261a560e98e964979fc",
+    "semantic_hash": "857f6d6048398261a560e98e964979fc"
+  },
+  "assets/music/stargazing.mp3": {
+    "mtime": 1795724796.1542113,
+    "seen": 1795896975.4860487,
+    "ast_hash": "37cc3736819af1667c41873bcad7a920",
+    "semantic_hash": "37cc3736819af1667c41873bcad7a920"
+  },
+  "assets/music/tiramisu.mp3": {
+    "mtime": 1795724376.888816,
+    "seen": 1795896975.4860487,
+    "ast_hash": "cb76d6a23f08b265889e17de2e88915a",
+    "semantic_hash": "cb76d6a23f08b265889e17de2e88915a"
+  },
+  "assets/music/to you, at the end.mp3": {
+    "mtime": 1795724911.4273665,
+    "seen": 1795896975.4860487,
+    "ast_hash": "94589e260d93f60e26c46f2f62b2e7ee",
+    "semantic_hash": "94589e260d93f60e26c46f2f62b2e7ee"
+  },
+  "assets/music/what overthinking sounds like.mp3": {
+    "mtime": 1795725000.3376195,
+    "seen": 1795896975.4860487,
+    "ast_hash": "2623713ae9e5190a87ade49c97f659f1",
+    "semantic_hash": "2623713ae9e5190a87ade49c97f659f1"
+  },
+  "scripts/companions.js": {
+    "mtime": 1795964525.152807,
+    "seen": 1795980908.694845,
+    "ast_hash": "b6fca9df71687f8668b7aee1d66ca963",
+    "semantic_hash": "b6fca9df71687f8668b7aee1d66ca963"
+  },
+  "scripts/envelope.js": {
+    "mtime": 1795968593.0637808,
+    "seen": 1795980908.694845,
+    "ast_hash": "50c360cb00914017cf227f46373e0963",
+    "semantic_hash": "50c360cb00914017cf227f46373e0963"
+  },
+  "scripts/guide.js": {
+    "mtime": 1795971091.2585258,
+    "seen": 1795980908.694845,
+    "ast_hash": "6944e478216751e7980c471ea9ba300b",
+    "semantic_hash": "6944e478216751e7980c471ea9ba300b"
+  },
+  "scripts/paper.js": {
+    "mtime": 1795968501.5965831,
+    "seen": 1795980908.694845,
+    "ast_hash": "cf2e0c416a1d78b494bcc2c37d94e050",
+    "semantic_hash": "cf2e0c416a1d78b494bcc2c37d94e050"
+  },
+  "scripts/starfield.js": {
+    "mtime": 1795967340.1461313,
+    "seen": 1795980908.694845,
+    "ast_hash": "0f80bb01f99f6bf27177f482cca3d01a",
+    "semantic_hash": "0f80bb01f99f6bf27177f482cca3d01a"
+  },
+  "styles/days.css": {
+    "mtime": 1795978584.8457608,
+    "seen": 1795980908.694845,
+    "ast_hash": "5f415488feb253981dfc9e3320a30af2",
+    "semantic_hash": "5f415488feb253981dfc9e3320a30af2",
+    "ast_empty": true
+  },
+  "styles/guide.css": {
+    "mtime": 1795971255.7106373,
+    "seen": 1795980908.694845,
+    "ast_hash": "0985dea9dfbef24e06becfa98bc94641",
+    "semantic_hash": "0985dea9dfbef24e06becfa98bc94641",
+    "ast_empty": true
+  },
+  "styles/paper.css": {
+    "mtime": 1795968535.6041644,
+    "seen": 1795980908.694845,
+    "ast_hash": "3c46f59fc6a01bec892c4d00c8e798f4",
+    "semantic_hash": "3c46f59fc6a01bec892c4d00c8e798f4",
+    "ast_empty": true
+  },
+  "scripts/v.js": {
+    "mtime": 1795983586.9266505,
+    "seen": 1795984812.099769,
+    "ast_hash": "32720cf249f907e27f2644e58108540b",
+    "semantic_hash": "32720cf249f907e27f2644e58108540b"
+  },
+  "styles/v.css": {
+    "mtime": 1795983587.8747866,
+    "seen": 1795984812.099769,
+    "ast_hash": "e7bbb99b3e13f8b25ccfa42531687b65",
+    "semantic_hash": "e7bbb99b3e13f8b25ccfa42531687b65",
+    "ast_empty": true
+  }
+}

@@ -573,8 +573,7 @@
               <strong>CIEL / BEAU / NUIT</strong>
               <span class="coord-label">STATUT</span>
               <span>Voici un indice pour le contenu du dernier jour !</span>
-              <span class="stamp">Si t'arrives pas à savoir ce que c'est, ça m'arrange.
-              Je veux garder l'effet de surprise mais on tease un peu.</span>
+              <span class="stamp">Si t'arrives pas à savoir ce que c'est, ça m'arrange.</span>
             </div>
           </div>
 
