@@ -450,17 +450,17 @@
 
           <textarea
             id="${id}-answer"
-            placeholder="Ta question ici…"
+            placeholder="Ce que tu préfères dans l'espace, l'univers, la cosmologie…"
           ></textarea>
 
           <button data-save-question>
-            POSER LA QUESTION
+            ENREGISTRER
           </button>
 
           <div id="${id}-out"></div>
 
           <p class="micro">
-            La question et sa réponse restent dans ce navigateur.
+            Ta réponse reste dans ce navigateur, et V s'en souviendra.
           </p>
         `);
 
@@ -869,40 +869,83 @@
 
 
     // ----------------------------------------------------------
-    // SAVE QUESTION LOCALLY
+    // DAY 17 — THE PREFERENCE, AND V'S ANSWER TO IT
+    //   - la réponse est préremplie quand on rouvre le fichier
+    //   - V lit le texte saisi et répond à partir de son contenu
     // ----------------------------------------------------------
 
-    el.querySelector("[data-save-question]")?.addEventListener("click", () => {
+    const questionInput = el.querySelector(`#${id}-answer`);
 
-      const textarea = el.querySelector("textarea");
-      const value = textarea.value.trim();
-      const answers = [
-        "Rien n'est perdu. Certaines choses attendent juste leur date d'ouverture.",
-        "Tu regardes déjà dans la bonne direction.",
-        "La réponse était dans un des fichiers précédents.",
-        "L'univers préfère te laisser décider celle-là.",
-        "Demande encore demain, la réponse sera plus gentille.",
-        "Oui. Mais pas pour les raisons que tu crois."
-      ];
+    if (questionInput) {
 
-      if (!value) {
+      const PREFERENCE_KEY = "december-question";
+      const REPLY_KEY = "december-question-answer";
 
-        out("Aucune donnée à enregistrer.");
+      const savedPreference = localStorage.getItem(PREFERENCE_KEY);
 
-        return;
-
+      if (savedPreference) {
+        questionInput.value = savedPreference;
       }
 
-      const answer = answers[Math.floor(Math.random() * answers.length)];
+      // Une famille de mots-clés → une réplique de V.
+      const TOPICS = [
+        { test: /trou.{0,4}noir|singularite|horizon des evenements/, reply: "Bien sûr. Ce qui avale la lumière et ne s'excuse jamais." },
+        { test: /etoile|constellation|supernova|nebuleuse|soleil/, reply: "Des soleils qui brûlent pour personne. Tu trouves ça beau. Moi aussi." },
+        { test: /galaxie|voie lactee|andromede|m101|moulinet/, reply: "Des milliards d'étoiles, et c'est celle-là qui te plaît. Je note." },
+        { test: /planete|saturne|jupiter|mars|venus|mercure|lune|anneau/, reply: "Celles qui tournent sans jamais se toucher. C'est déjà une bonne raison." },
+        { test: /temps|big.{0,4}bang|origine|expansion|infini|cosmolog|relativite/, reply: "La seule chose que l'univers fabrique sans arrêt et ne rend jamais." },
+        { test: /voyage|fusee|astronaute|gravite|orbite|apesanteur|navette/, reply: "On avance déjà à 107 000 km/h sans bouger. Toi, tu en veux plus." },
+        { test: /vide|silence|nuit/, reply: "Personne ne le choisit, et pourtant il tient tout le reste debout." }
+      ];
 
-      localStorage.setItem("december-question", value);
-      localStorage.setItem("december-question-answer", answer);
+      const flatText = (value) => value.replace(/\s+/g, " ").trim();
 
-      out(`<strong>QUESTION ENREGISTRÉE.</strong><br><br>L'UNIVERS RÉPOND :<br>« ${answer} »`);
+      const plainText = (value) => flatText(value)
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
 
-      window.ArchiveAudio.sfx("chime");
+      const quote = (value) => {
+        const flat = flatText(value);
 
-    });
+        if (flat.length <= 72) {
+          return flat;
+        }
+
+        const cut = flat.slice(0, 72);
+        const space = cut.lastIndexOf(" ");
+
+        return `${space > 40 ? cut.slice(0, space) : cut}…`;
+      };
+
+      el.querySelector("[data-save-question]")?.addEventListener("click", () => {
+
+        const value = questionInput.value.trim();
+
+        if (!value) {
+
+          out("Aucune donnée à enregistrer.");
+
+          return;
+
+        }
+
+        const text = plainText(value);
+        const topic = TOPICS.find((entry) => entry.test.test(text));
+        const answer = topic
+          ? `« ${quote(value)} » — ${topic.reply}`
+          : `« ${quote(value)} » — je ne m'attendais pas à ça, mais c'est à toi. Je le garde.`;
+
+        localStorage.setItem(PREFERENCE_KEY, value);
+        localStorage.setItem(REPLY_KEY, answer);
+
+        out(`<strong>RÉPONSE ENREGISTRÉE.</strong><br><br>V : ${esc(answer)}`);
+        window.ArchiveV?.say(esc(answer));
+        window.ArchiveAudio.sfx("chime");
+
+      });
+
+    }
 
 
     // ----------------------------------------------------------
