@@ -1150,7 +1150,7 @@
         if (lit === total) {
           out(`
           <div class="ten-stamp">10 ANS</div>
-          <p>Dix bougies, dix ans, et une guitare qui n'a pas fini de servir.</p>`);
+          <p>Dix bougies, dix ans. On achète ou les tickets pour le concert ?</p>`);
           window.ArchiveAudio.sfx("success");
         } else if (lit > 0) {
           out(`${lit} / ${total} bougies allumées.`);
