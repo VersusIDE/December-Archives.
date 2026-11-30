@@ -210,9 +210,13 @@
       return;
     }
 
+    const MAX_ATTEMPTS = 5;
+
     let token = Math.floor(Math.random() * chests.length);
     let attempts = 0;
     let found = false;
+    let lost = false;
+    let busy = false;
 
     const feedback = (html) => {
       if (out) {
@@ -221,6 +225,8 @@
     };
 
     const line = (button) => button.querySelector(".chest-label");
+
+    const chestLabel = (index) => `COFFRE ${String(index + 1).padStart(2, "0")}`;
 
     const react = () => {
       if (attempts === 1) {
@@ -236,10 +242,11 @@
 
     chests.forEach((button, index) => {
       button.addEventListener("click", () => {
-        if (found || button.disabled) {
+        if (found || lost || busy) {
           return;
         }
 
+        busy = true;
         attempts += 1;
 
         if (countEl) {
@@ -267,27 +274,49 @@
           feedback("JETON RÉCUPÉRÉ. +1 ARCHIVE.");
           window.ArchiveAudio?.sfx?.("success");
           window.ArchiveV?.say("The token is real. Tu l'as trouvé ! (Attends, y'a pas de boutique..?");
+          busy = false;
           return;
         }
 
+        // Coffre vide : on le montre vide un instant, puis on le referme
+        // pour que le joueur puisse le rouvrir ; le jeton change de place
+        // à chaque essai, ce qui garantit 1 chance sur 5 à chaque fois.
         button.classList.add("empty");
-        button.disabled = true;
 
         if (line(button)) {
           line(button).textContent = "VIDE";
         }
 
-        const remaining = chests
-          .map((chest, position) => position)
-          .filter((position) => !chests[position].disabled);
-
-        // Le jeton est toujours replacé dans un coffre encore fermé :
-        // la liste ne peut donc jamais être vide.
-        token = remaining[Math.floor(Math.random() * remaining.length)];
-        feedback("COFFRE VIDE. LE JETON A CHANGÉ DE PLACE — IL EST DANS UN DES COFFRES ENCORE FERMÉS.");
-
         window.ArchiveAudio?.sfx?.("error");
         window.ArchiveV?.say(react());
+
+        setTimeout(() => {
+          button.classList.remove("empty");
+
+          if (line(button)) {
+            line(button).textContent = chestLabel(index);
+          }
+
+          token = Math.floor(Math.random() * chests.length);
+          feedback("COFFRE VIDE. LE JETON A CHANGÉ DE PLACE — IL EST DANS UN DES 5 COFFRES.");
+
+          if (attempts >= MAX_ATTEMPTS) {
+            lost = true;
+
+            chests.forEach((chest) => {
+              chest.disabled = true;
+            });
+
+            if (stateEl) {
+              stateEl.textContent = "JETON: PERDU";
+            }
+
+            feedback("LE JETON A DISPARU. 5 ESSAIS ÉPUISÉS.");
+            window.ArchiveV?.say("Le jeton a disparu à jamais...");
+          }
+
+          busy = false;
+        }, 900);
       });
     });
   }
