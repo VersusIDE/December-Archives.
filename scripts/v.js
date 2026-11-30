@@ -79,5 +79,105 @@
     }, duration);
   }
 
-  window.ArchiveV = { line, mount, say, face };
+  let meetNode = null;
+  let meetKeyHandler = null;
+
+  function closeMeet() {
+    if (meetKeyHandler) {
+      document.removeEventListener("keydown", meetKeyHandler);
+      meetKeyHandler = null;
+    }
+
+    if (meetNode) {
+      meetNode.remove();
+      meetNode = null;
+    }
+  }
+
+  // V apparaît au milieu de l'écran et dit ses répliques une par une.
+  function meet(lines, options = {}) {
+    if (!lines || !lines.length) {
+      return null;
+    }
+
+    closeMeet();
+
+    const node = document.createElement("div");
+    node.className = "v-meet";
+    node.setAttribute("role", "dialog");
+    node.setAttribute("aria-modal", "true");
+    node.setAttribute("aria-label", "V // gardien de l'archive");
+
+    const card = document.createElement("div");
+    card.className = "v-meet-card";
+    card.innerHTML =
+      `<span class="v-avatar v-meet-avatar">${face()}</span>` +
+      '<span class="v-meet-name">V // GARDIEN DE L\'ARCHIVE</span>' +
+      '<ol class="v-meet-lines" aria-live="polite"></ol>' +
+      '<div class="v-meet-actions">' +
+        '<span class="v-meet-count"></span>' +
+        '<button type="button" class="v-meet-next">SUIVANT →</button>' +
+      '</div>';
+
+    node.appendChild(card);
+    document.body.appendChild(node);
+
+    meetNode = node;
+
+    const list = card.querySelector(".v-meet-lines");
+    const count = card.querySelector(".v-meet-count");
+    const next = card.querySelector(".v-meet-next");
+
+    let index = -1;
+
+    const finish = () => {
+      closeMeet();
+      options.onEnd?.();
+    };
+
+    const step = () => {
+      index += 1;
+
+      if (index >= lines.length) {
+        finish();
+        return;
+      }
+
+      const line = document.createElement("li");
+      line.className = "v-meet-line";
+      line.textContent = lines[index];
+      list.appendChild(line);
+      requestAnimationFrame(() => line.classList.add("is-in"));
+
+      const last = index === lines.length - 1;
+
+      count.textContent = `${index + 1} / ${lines.length}`;
+      next.textContent = last ? "MERCI V" : "SUIVANT →";
+
+      window.ArchiveAudio?.sfx?.(last ? "success" : "click");
+    };
+
+    next.addEventListener("click", step);
+
+    node.addEventListener("click", (event) => {
+      if (event.target === node) {
+        finish();
+      }
+    });
+
+    meetKeyHandler = (event) => {
+      if (event.key === "Escape") {
+        finish();
+      }
+    };
+
+    document.addEventListener("keydown", meetKeyHandler);
+
+    step();
+    next.focus({ preventScroll: true });
+
+    return node;
+  }
+
+  window.ArchiveV = { line, mount, say, meet, closeMeet, face };
 })();
