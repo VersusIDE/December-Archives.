@@ -481,6 +481,12 @@
           <p class="micro">
             NOTE PERSONNELLE // FILE 018
           </p>
+
+          <button type="button" data-v-reaction>
+            CE QUE V EN PENSE
+          </button>
+
+          <div id="${id}-out"></div>
         `);
 
 
@@ -951,6 +957,35 @@
       });
 
     }
+
+
+    // ----------------------------------------------------------
+    // DAY 18 — V'S ANSWER TO THE NOTE
+    //   - la note reste intacte, seul un bouton a été ajouté
+    //   - chaque clic change la réplique, jamais un simple merci
+    // ----------------------------------------------------------
+
+    const NOTE_REPLIES = [
+      "C'est vrai. Tu mets les gens à l'aise. Même moi. Et je ne suis pas vraiment là.",
+      "J'ai vérifié le dossier : c'est la seule note qui ne soit pas classée. Je comprends pourquoi.",
+      "Tu veux mon avis ? Tu ouvres un calendrier de l'avent en novembre. Ça en dit déjà long sur toi.",
+      "Je ne sais pas recevoir un compliment. Alors je le garde, et je ne dis rien.",
+      "Observation acceptée. Je la range avec les étoiles : elle prend de la place, mais elle est à sa place."
+    ];
+
+    let noteReplyIndex = 0;
+
+    el.querySelector("[data-v-reaction]")?.addEventListener("click", () => {
+
+      const reply = NOTE_REPLIES[noteReplyIndex % NOTE_REPLIES.length];
+
+      noteReplyIndex++;
+
+      out(`<strong>V :</strong> ${reply}`);
+      window.ArchiveV?.say(reply);
+      window.ArchiveAudio.sfx("click");
+
+    });
 
 
     // ----------------------------------------------------------
