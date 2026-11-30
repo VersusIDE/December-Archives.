@@ -456,8 +456,8 @@
 
           <textarea
             id="${id}-answer"
-            placeholder="Dis, qu'est-ce que tu préfères à propos de la cosmologie,
-            des étoiles, de l'espace etc. ?"
+            placeholder="Personnellement, c'est la subtilité de chaque réglage de l'univers. Chaque paramètre est si précis,
+            et pourtant, il n'y a pas de raison particulière pour que ce soit ainsi. C'est fascinant."
           ></textarea>
 
           <button data-save-question>
