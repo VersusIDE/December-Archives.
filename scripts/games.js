@@ -525,27 +525,29 @@
         return wrap(`
           <p>${esc(f.body)}</p>
 
-          <div class="memory-form">
-            <input
-              id="${id}-input"
-              maxlength="120"
-              placeholder="Un souvenir, une phrase, un moment…"
-            >
-            <button type="button" data-add-memory>
-              ÉPINGLER
+          <div class="capsule-grid">
+            <button type="button" class="capsule" data-capsule="heure" aria-pressed="false">
+              <span class="capsule-name">UNE HEURE</span>
+              <span class="capsule-text">Une heure qui n'existe pas encore. Tu décides quand elle commence.</span>
+            </button>
+
+            <button type="button" class="capsule" data-capsule="signal" aria-pressed="false">
+              <span class="capsule-name">UN SIGNAL</span>
+              <span class="capsule-text">Un signal perdu qui cherche encore quelqu'un. Il tient dans une poche.</span>
+            </button>
+
+            <button type="button" class="capsule" data-capsule="etoile" aria-pressed="false">
+              <span class="capsule-name">UNE ÉTOILE MORTE</span>
+              <span class="capsule-text">Une étoile éteinte dont la lumière est toujours en route.</span>
             </button>
           </div>
 
-          <div
-            class="memory-board"
-            id="${id}-board"
-            aria-live="polite"
-          ></div>
+          <div class="capsule-kept" id="${id}-kept" hidden></div>
 
           <div id="${id}-out"></div>
 
           <p class="micro">
-            NEW DATA // STOCKÉE DANS CE NAVIGATEUR
+            CAPSULE // UN SEUL OBJET, CELUI QUE TU GARDES
           </p>
         `);
 
@@ -1161,69 +1163,99 @@
 
 
     // ----------------------------------------------------------
-    // NEW MEMORIES (jour 21)
+    // DAY 21 — CAPSULE (jour 21)
+    //   - V propose trois objets, un seul peut être gardé
+    //   - le choix est mémorisé et V le commente à la réouverture
     // ----------------------------------------------------------
 
-    const memoryBoard = document.getElementById(`${id}-board`);
+    const capsuleGrid = el.querySelector(".capsule-grid");
 
-    if (memoryBoard) {
+    if (capsuleGrid) {
 
-      const MEMORY_KEY = "december-memories";
-      const input = el.querySelector(".memory-form input");
-      let memories = [];
+      const CAPSULE_KEY = "december-capsule";
 
-      try {
-        memories = JSON.parse(localStorage.getItem(MEMORY_KEY) || "[]");
-      } catch (error) {
-        memories = [];
-      }
-
-      if (!Array.isArray(memories)) {
-        memories = [];
-      }
-
-      const renderMemories = () => {
-        memoryBoard.innerHTML = memories.length
-          ? memories
-              .map((entry, index) => `
-              <article class="memory-card">
-                <p>${esc(entry.text)}</p>
-                <small>MEMORY_${String(index + 25).padStart(3, "0")}.DAT // ${esc(entry.date)}</small>
-              </article>`)
-              .join("")
-          : "";
+      const CAPSULES = {
+        heure: {
+          name: "UNE HEURE",
+          comment: "Une heure. Bon choix : c'est la seule chose qui ne se vole pas sans qu'on la donne."
+        },
+        signal: {
+          name: "UN SIGNAL",
+          comment: "Le signal. Je savais que tu prendrais celui qui ne sert à rien et qui continue quand même."
+        },
+        etoile: {
+          name: "UNE ÉTOILE MORTE",
+          comment: "L'étoile morte. Sa lumière arrive encore. Toi aussi, tu arrives encore."
+        }
       };
 
-      el.querySelector("[data-add-memory]")?.addEventListener("click", () => {
+      const capsuleButtons = [...capsuleGrid.querySelectorAll("[data-capsule]")];
+      const keptBlock = document.getElementById(`${id}-kept`);
 
-        const text = input.value.trim();
+      const showKept = (key, comment) => {
 
-        if (!text) {
-          out("Rien à épingler pour l'instant.");
-          return;
-        }
+        capsuleButtons.forEach((button) => {
 
-        memories.push({
-          text,
-          date: new Date()
-            .toLocaleDateString("fr-FR", { day: "2-digit", month: "short" })
-            .toUpperCase()
+          const chosen = button.dataset.capsule === key;
+
+          button.setAttribute("aria-pressed", chosen ? "true" : "false");
+          button.disabled = !chosen;
+
         });
 
-        try {
-          localStorage.setItem(MEMORY_KEY, JSON.stringify(memories.slice(-12)));
-        } catch (error) {
-          /* keep it on screen for this visit */
+        if (keptBlock) {
+          keptBlock.innerHTML = `<strong>CAPSULE SCELLÉE // ${esc(CAPSULES[key].name)}</strong><br>${esc(comment)}`;
+          keptBlock.hidden = false;
         }
 
-        input.value = "";
-        renderMemories();
-        out("Souvenir épinglé. L'archive a grandi d'une ligne.");
-        window.ArchiveAudio.sfx("success");
+      };
+
+      let keptCapsule = null;
+
+      try {
+        keptCapsule = localStorage.getItem(CAPSULE_KEY);
+      } catch (error) {
+        keptCapsule = null;
+      }
+
+      if (keptCapsule && CAPSULES[keptCapsule]) {
+
+        showKept(keptCapsule, CAPSULES[keptCapsule].comment);
+        window.ArchiveV?.say(CAPSULES[keptCapsule].comment);
+
+      }
+
+      capsuleButtons.forEach((button) => {
+
+        button.addEventListener("click", () => {
+
+          // Un seul objet peut être gardé, définitivement.
+          if (keptCapsule) {
+            return;
+          }
+
+          const key = button.dataset.capsule;
+
+          if (!CAPSULES[key]) {
+            return;
+          }
+
+          keptCapsule = key;
+
+          try {
+            localStorage.setItem(CAPSULE_KEY, key);
+          } catch (error) {
+            /* le choix reste affiché pour cette visite */
+          }
+
+          showKept(key, CAPSULES[key].comment);
+          out(`<strong>CAPSULE SCELLÉE.</strong><br>V garde « ${esc(CAPSULES[key].name)} ».`);
+          window.ArchiveV?.say(CAPSULES[key].comment);
+          window.ArchiveAudio.sfx("success");
+
+        });
 
       });
-
-      renderMemories();
 
     }
 
