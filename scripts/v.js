@@ -8,6 +8,7 @@
     2: "La fusée part sans toi. C'est normal, elle a un planning.",
     3: "Elles ne fanent pas. En échange, elles ne sentent rien.",
     4: "Si tu tournes en rond, je te le dirai. Je vois tout, ici.",
+    5: "Cinq coffres. Un jeton. Le genre de cargaison qui n'arrive jamais intacte.",
     6: "Lis doucement. Le poème attend que tu arrives au bout.",
     7: "Cette galaxie existe vraiment. Le jour de ta naissance aussi.",
     8: "La Lune ne montre qu'une face. Elle a ses raisons.",
@@ -17,6 +18,7 @@
     13: "Rien ne se touche jamais. C'est ce qui rend ça beau.",
     14: "Dix ans. J'ai connu des guitares qui duraient trois semaines.",
     16: "Bon poème. Mauvais titre. Ne lui dis pas.",
+    19: "Onze lettres. Écoute le rythme, pas les lettres.",
     20: "La Voie lactée tourne aussi. Juste plus lentement.",
     24: "Dernière page. Pas dernière chose."
   };

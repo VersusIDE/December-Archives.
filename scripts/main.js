@@ -79,6 +79,7 @@
     opened.add(f.id);localStorage.setItem(openedKey,JSON.stringify([...opened]));renderGrid();
     const content=window.ArchiveGames.render(f),win=openWindow(`${pad(f.id)} / ${f.title}`,content,["backrooms","token","cosmos","moon","galaxy","space","earth","orbits","milkyway"].includes(f.kind),f.kind);
     window.ArchiveGames.init(win,f);
+    const vLine=window.ArchiveV?.line?.(f.id);if(vLine)window.ArchiveV.say(vLine);
   }
   function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),1800)}
   function info(){openWindow("ABOUT",`<h2>The calendar countdown</h2><p>Une archive personnelle, construite comme un vieux bureau connecté au W.I.R.E.D.</p><p>Ouvre un fichier chaque jour. Certains contiennent des mini-jeux, d'autres des souvenirs, des sons ou des messages.</p><p class="micro">PROGRESS IS STORED LOCALLY ON THIS DEVICE.</p>`)}
