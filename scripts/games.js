@@ -41,25 +41,6 @@
     switch (f.kind) {
 
       // --------------------------------------------------------
-      // INTRODUCTION
-      // --------------------------------------------------------
-
-      case "intro":
-        return wrap(`
-          <p>${esc(f.body)}</p>
-
-          <div class="result">
-            NOTE : les fichiers sont prévus pour s'ouvrir à une date précise.
-            Le mode PREVIEW permet de tout tester.
-          </div>
-
-          <p class="micro">
-            ARCHIVE STATUS: PARTIALLY CORRUPTED
-          </p>
-        `);
-
-
-      // --------------------------------------------------------
       // THE SPACE JOURNEY (ASCII animé via ascii-magic.com)
       //   - le script du custom element est chargé dans index.html
       // --------------------------------------------------------
@@ -145,34 +126,6 @@
           </div>
 
           <div id="${id}-out"></div>
-        `);
-
-
-      // --------------------------------------------------------
-      // FORTNITE TOKEN
-      // --------------------------------------------------------
-
-      case "token":
-        return wrap(`
-          <p>${esc(f.body)}</p>
-
-          <canvas
-            class="game-canvas"
-            id="${id}-canvas"
-            width="520"
-            height="250"
-          ></canvas>
-
-          <div class="game-hud">
-            <span id="${id}-count">ESSAIS: 0</span>
-            <span id="${id}-state">JETON: NON RÉCUPÉRÉ</span>
-          </div>
-
-          <div id="${id}-out"></div>
-
-          <p class="micro">
-            CARGAISON // FILE 005 // IL SE DÉPLACE APRÈS CHAQUE ESSAI
-          </p>
         `);
 
 
@@ -471,31 +424,6 @@
 
 
       // --------------------------------------------------------
-      // ASMR EXPERIMENT
-      // --------------------------------------------------------
-
-      case "asmr":
-        return wrap(`
-          <p>
-            Expérience sonore expérimentale.
-            Baisse un peu le volume avant de commencer.
-          </p>
-
-          <div class="choice-row">
-            <button data-tone="soft">Soft chime</button>
-            <button data-tone="double">Double signal</button>
-            <button data-tone="low">Low hum</button>
-          </div>
-
-          <div id="${id}-out"></div>
-
-          <p class="micro">
-            SYNTHETIC SOUND / NO RECORDING
-          </p>
-        `);
-
-
-      // --------------------------------------------------------
       // LOVE GAMBLE (poème - jour 16)
       // --------------------------------------------------------
 
@@ -547,40 +475,6 @@
 
           <p class="micro">
             NOTE PERSONNELLE // FILE 018
-          </p>
-        `);
-
-
-      // --------------------------------------------------------
-      // LOST SIGNAL
-      // --------------------------------------------------------
-
-      case "signal":
-        return wrap(`
-          <p>${esc(f.body)}</p>
-
-          <div class="cipher-line" id="${id}-line">
-            <span class="cipher-empty">…</span>
-          </div>
-
-          <div class="choice-row" id="${id}-frags">
-            ${["IL ATTENDAIT", "LE SIGNAL", "N'EST PAS PERDU"]
-              .map((fragment) => `
-                <button type="button" data-frag="${esc(fragment)}">
-                  ${esc(fragment)}
-                </button>
-              `)
-              .join("")}
-          </div>
-
-          <button type="button" data-cipher-reset>
-            RECOMMENCER
-          </button>
-
-          <div id="${id}-out"></div>
-
-          <p class="micro">
-            TROIS FRAGMENTS // REMETS-LES DANS L'ORDRE
           </p>
         `);
 
@@ -975,25 +869,6 @@
 
 
     // ----------------------------------------------------------
-    // ASMR EXPERIMENT
-    // ----------------------------------------------------------
-
-    el.querySelectorAll("[data-tone]").forEach((button) => {
-
-      button.onclick = () => {
-
-        window.ArchiveAudio.sfx("chime");
-
-        out(
-          "Signal sonore déclenché. (Active AUDIO pour entendre les sons synthétiques.)"
-        );
-
-      };
-
-    });
-
-
-    // ----------------------------------------------------------
     // SAVE QUESTION LOCALLY
     // ----------------------------------------------------------
 
@@ -1028,81 +903,6 @@
       window.ArchiveAudio.sfx("chime");
 
     });
-
-
-    // ----------------------------------------------------------
-    // DECODE SIGNAL
-    // ----------------------------------------------------------
-
-    const cipherLine = document.getElementById(`${id}-line`);
-
-    if (cipherLine) {
-
-      const fragments = Array.from(el.querySelectorAll("[data-frag]"));
-      const target = "LE SIGNAL N'EST PAS PERDU IL ATTENDAIT";
-      let picked = [];
-
-      const renderLine = () => {
-        if (!picked.length) {
-          cipherLine.innerHTML = '<span class="cipher-empty">…</span>';
-          return;
-        }
-
-        cipherLine.innerHTML = picked
-          .map((value) => `<span class="cipher-chip">${esc(value)}</span>`)
-          .join("");
-      };
-
-      fragments.forEach((button) => {
-
-        button.addEventListener("click", () => {
-
-          if (button.dataset.used === "1") {
-            return;
-          }
-
-          button.dataset.used = "1";
-          picked.push(button.dataset.frag);
-          renderLine();
-
-          window.ArchiveAudio.sfx("click");
-
-          if (picked.length === 3) {
-
-            if (picked.join(" ") === target) {
-
-              out("SIGNAL RESTAURÉ. « LE SIGNAL N'EST PAS PERDU. IL ATTENDAIT. »");
-
-              window.ArchiveAudio.sfx("success");
-
-            } else {
-
-              out("ORDRE INSTABLE. LE MESSAGE SE DISLOQUE — RECOMMENCE.");
-
-              window.ArchiveAudio.sfx("error");
-
-            }
-
-          }
-
-        });
-
-      });
-
-      el.querySelector("[data-cipher-reset]")?.addEventListener("click", () => {
-
-        picked = [];
-
-        fragments.forEach((button) => {
-          button.dataset.used = "";
-        });
-
-        renderLine();
-        out("");
-
-      });
-
-    }
 
 
     // ----------------------------------------------------------
@@ -1350,7 +1150,6 @@
     // --------------------------------------------------------
 
     initMaze(el, id);
-    initToken(el, id);
 
 
     // ========================================================
@@ -1432,7 +1231,7 @@
 
     const canvas = el.querySelector("canvas");
 
-    if (!canvas || !id.includes("4")) {
+    if (!canvas || id !== "game-4") {
       return;
     }
 
@@ -1797,184 +1596,6 @@
     });
 
     reset();
-
-  }
-
-
-  // ============================================================
-  // FORTNITE TOKEN SEARCH
-  // ============================================================
-
-  function initToken(el, id) {
-
-    const canvas = el.querySelector("canvas");
-
-    if (!canvas || !id.includes("5")) {
-      return;
-    }
-
-    const ctx = canvas.getContext("2d");
-
-    let x = 70 + Math.random() * 380;
-    let y = 50 + Math.random() * 130;
-
-    let count = 0;
-    let found = false;
-    let burst = 0;
-
-
-    function draw() {
-
-      ctx.fillStyle = "#050c08";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-
-      // Background details
-
-      for (let i = 0; i < 18; i++) {
-
-        ctx.fillStyle = "#173222";
-
-        ctx.fillRect(
-          (i * 71) % canvas.width,
-          (i * 43) % canvas.height,
-          2,
-          2
-        );
-
-      }
-
-
-      // Search area
-
-      ctx.strokeStyle = "#294d35";
-
-      ctx.strokeRect(
-        12,
-        12,
-        canvas.width - 24,
-        canvas.height - 24
-      );
-
-
-      ctx.fillStyle = "#4b7457";
-      ctx.font = "12px monospace";
-
-      ctx.fillText(
-        "ZONE DE RECHERCHE // CLIQUE SUR LE JETON",
-        22,
-        34
-      );
-
-
-      // Token
-
-      ctx.fillStyle = "#b5edc3";
-      ctx.font = "22px monospace";
-
-      ctx.fillText("◈", x - 10, y + 8);
-
-
-      ctx.fillStyle = "#4c7559";
-      ctx.font = "10px monospace";
-
-      ctx.fillText("?", x + 22, y - 12);
-
-      if (burst) {
-
-        const progress = (performance.now() - burst) / 1100;
-
-        if (progress >= 1) {
-
-          burst = 0;
-
-        } else {
-
-          for (let i = 0; i < 26; i++) {
-
-            const angle = (i / 26) * Math.PI * 2;
-            const distance = 10 + progress * 90;
-
-            ctx.fillStyle = i % 3 ? "#b5edc3" : "#f4d488";
-
-            ctx.fillRect(
-              x + Math.cos(angle) * distance,
-              y + Math.sin(angle) * distance - progress * 18,
-              3,
-              3
-            );
-
-          }
-
-          requestAnimationFrame(draw);
-
-        }
-
-      }
-
-    }
-
-
-    canvas.addEventListener("click", (event) => {
-
-      if (found) {
-        return;
-      }
-
-      const rect = canvas.getBoundingClientRect();
-
-      const mouseX =
-        (event.clientX - rect.left) * canvas.width / rect.width;
-
-      const mouseY =
-        (event.clientY - rect.top) * canvas.height / rect.height;
-
-      count++;
-
-      const counter = document.getElementById(`${id}-count`);
-
-      if (counter) {
-        counter.textContent = `ESSAIS: ${count}`;
-      }
-
-
-      // Token found
-
-      if (Math.hypot(mouseX - x, mouseY - y) < 27) {
-
-        found = true;
-
-        const stateEl = document.getElementById(`${id}-state`);
-
-        if (stateEl) {
-          stateEl.textContent = "JETON: RÉCUPÉRÉ";
-        }
-
-        result(
-          `${id}-out`,
-          "JETON RÉCUPÉRÉ. VICTOIRE ROYALE. +1 ARCHIVE."
-        );
-
-        burst = performance.now();
-
-        window.ArchiveAudio.sfx("success");
-
-      } else {
-
-        // Move the token after a failed attempt
-
-        x = 45 + Math.random() * (canvas.width - 90);
-        y = 65 + Math.random() * (canvas.height - 100);
-
-        window.ArchiveAudio.sfx("click");
-
-      }
-
-      draw();
-
-    });
-
-    draw();
 
   }
 

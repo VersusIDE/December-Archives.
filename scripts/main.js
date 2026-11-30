@@ -63,7 +63,10 @@
         const win=openWindow(`${pad(f.id)} / ${f.title}`,content,false,f.kind);
         opened.add(f.id);localStorage.setItem(openedKey,JSON.stringify([...opened]));renderGrid();
         window.ArchiveGames.init(win,f);
-        window.ArchiveEnvelope.open(()=>{lastFileRunning=false});
+        window.ArchiveEnvelope.open(()=>{
+          lastFileRunning=false;
+          const vLine=window.ArchiveV?.line?.(f.id);if(vLine)window.ArchiveV.say(vLine);
+        });
       });
     });
   }

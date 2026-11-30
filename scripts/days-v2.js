@@ -234,23 +234,6 @@
       return "Le prochain coffre est le bon... Si ça l'est pas, alors c'est le suivant.";
     };
 
-    const resetAll = (message) => {
-      chests.forEach((button, index) => {
-        button.disabled = false;
-        button.classList.remove("empty", "win");
-
-        if (line(button)) {
-          line(button).textContent = `COFFRE ${String(index + 1).padStart(2, "0")}`;
-        }
-      });
-
-      token = Math.floor(Math.random() * chests.length);
-
-      if (message) {
-        feedback(message);
-      }
-    };
-
     chests.forEach((button, index) => {
       button.addEventListener("click", () => {
         if (found || button.disabled) {
@@ -294,14 +277,14 @@
           line(button).textContent = "VIDE";
         }
 
-        const remaining = chests.map((chest, position) => position).filter((position) => !chests[position].disabled);
+        const remaining = chests
+          .map((chest, position) => position)
+          .filter((position) => !chests[position].disabled);
 
-        if (!remaining.length) {
-          resetAll("AUCUN COFFRE RESTANT. LA CARGAISON EST RÉINITIALISÉE — LE JETON EST REPARTI AILLEURS.");
-        } else {
-          token = remaining[Math.floor(Math.random() * remaining.length)];
-          feedback("COFFRE VIDE. LE JETON A CHANGÉ DE PLACE — IL EST DANS UN DES COFFRES ENCORE FERMÉS.");
-        }
+        // Le jeton est toujours replacé dans un coffre encore fermé :
+        // la liste ne peut donc jamais être vide.
+        token = remaining[Math.floor(Math.random() * remaining.length)];
+        feedback("COFFRE VIDE. LE JETON A CHANGÉ DE PLACE — IL EST DANS UN DES COFFRES ENCORE FERMÉS.");
 
         window.ArchiveAudio?.sfx?.("error");
         window.ArchiveV?.say(react());
