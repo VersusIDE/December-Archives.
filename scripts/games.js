@@ -1640,7 +1640,7 @@
 
         result(
           `${id}-out`,
-          "Il fait un froid glacial dehors… Pas question de sortir sans ton pull noir. Il doit bien traîner quelque part dans le couloir."
+          "Il fait un froid glacial dehors… Pas question de sortir sans ton pull backrooms. Il doit bien traîner quelque part par ici."
         );
 
         window.ArchiveAudio.sfx("click");
@@ -1676,7 +1676,7 @@
 
         result(
           `${id}-out`,
-          "PULL NOIR RÉCUPÉRÉ. Confort +100, aura +50. La sortie est maintenant déverrouillée… si tu te souviens où elle était."
+          "PULL BACKROOMS RÉCUPÉRÉ. Confort +100, aura +50. La sortie est maintenant déverrouillée… si tu te souviens où elle était."
         );
 
         window.ArchiveAudio.sfx("success");
@@ -1687,7 +1687,7 @@
 
         result(
           `${id}-out`,
-          `SORTIE TROUVÉE en ${steps} pas, pull noir sur le dos. Tu as survécu au couloir jaune. +1 archive.`
+          `SORTIE TROUVÉE en ${steps} pas, pull backrooms sur le dos. Tu as survécu au labyrinthe. +1 archive.`
         );
 
         window.ArchiveAudio.sfx("success");
@@ -2280,7 +2280,7 @@
 
       if (alive.length + 1 === 10 && !localStorage.getItem(HINT_KEY)) {
         localStorage.setItem(HINT_KEY, "1");
-        out("L'univers a remarqué. Il ne dit rien, mais il a remarqué.");
+        out("L'univers ici est petit...mais tu peux essayer de faire de belles constellations.");
       }
     }
 
@@ -3583,7 +3583,7 @@
         if (victim) {
           killStar(victim, false);
         } else {
-          out("AUCUNE ÉTOILE À CET ENDROIT. LE VIDE NE MEURT PAS.");
+          out("AUCUNE ÉTOILE À CET ENDROIT.");
           window.ArchiveAudio?.sfx?.("click");
         }
 
