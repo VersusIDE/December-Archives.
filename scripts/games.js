@@ -534,7 +534,7 @@
             </span>
             <span class="v-meet-invite-copy">
               <strong>V</strong>
-              <span>Hey ${userName}! Bonne journée ?</span>
+              <span>"Hey ${userName}! Bonne journée ?"</span>
             </span>
           </div>
 
