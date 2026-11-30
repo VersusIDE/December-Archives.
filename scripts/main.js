@@ -12,9 +12,9 @@
   function renderGrid(){
     grid.innerHTML="";
     window.ARCHIVE_FILES.forEach(f=>{
-      const b=document.createElement("button"),locked=!dateAllowed(f);
+      const b=document.createElement("button"),locked=!dateAllowed(f),name=locked?"???":f.title;
       b.className="file-icon"+(locked?" locked":"");b.disabled=locked;
-      b.innerHTML=`<span class="file-glyph">${f.glyph}</span><span class="file-name">${f.title}</span><span class="file-date">${locked?"LOCKED":opened.has(f.id)?"✓ READ":fmtDate(f.date)}</span>`;
+      b.innerHTML=`<span class="file-glyph">${f.glyph}</span><span class="file-name">${name}</span><span class="file-date">${locked?"LOCKED":opened.has(f.id)?"✓ READ":fmtDate(f.date)}</span>`;
       b.title=locked?`Available ${fmtDate(f.date)}`:`Open ${f.title}`;b.addEventListener("click",()=>openFile(f));grid.appendChild(b);
     });
     $("dateLabel").textContent=`${opened.size}/24 FILES OPENED`;
