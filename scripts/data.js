@@ -10,7 +10,7 @@ window.ARCHIVE_FILES = [
 {id:9,date:"2026-12-09",title:"ROTATING EARTH",glyph:"⊕",kind:"earth",subtitle:"A planet turning in sunlight"},
 {id:10,date:"2026-12-10",title:"THE COSMIC ARCHIVE",glyph:"✦",kind:"cosmos",subtitle:"Un ciel à remplir",body:"Si l'univers est immense, ça ne rend pas les petites choses insignifiantes : ça leur donne juste un contexte vertigineux. C'est ordinaire d'admirer le beau, mais c'est beau d'admirer l'ordinaire."},
 {id:11,date:"2026-12-11",title:"OTSUKARE SUMMER",glyph:"☀",kind:"summer",subtitle:"A summer signal in December"},
-{id:12,date:"2026-12-12",title:"DNA HEART",glyph:"♡",kind:"dnaheart",subtitle:"Un cœur en particules // signal vital",body:"Le coeur "},
+{id:12,date:"2026-12-12",title:"DNA HEART",glyph:"♡",kind:"dnaheart",subtitle:"Un cœur en particules // signal vital",body:"Ce coeur est formé de particules qui se déplacent selon un motif d'ADN. Ca a pris beaucoup trop de temps à faire comparé au résultat, mais c'est déjà pas mal."},
 {id:13,date:"2026-12-13",title:"ORBITING PLANETS",glyph:"◉",kind:"orbits",subtitle:"A solar system in motion"},
 {id:14,date:"2026-12-14",title:"TEN YEARS",glyph:"10",kind:"tenyears",subtitle:"A note from the archive",body:"10 ans de guitare, ce n'est pas rien. Il y a quelque chose de particulier à garder une pratique aussi longtemps : c'est un niveau de dévotion et de passion que j'admire. Faudra me faire écouter un jour, hein ? Et j'espère que tu trouveras un jour une guitare électrique qui te donnera immédiatement envie de la prendre en main."},
 {id:15,date:"2026-12-15",title:"ASMR EXPERIMENT",glyph:"≈",kind:"asmr",subtitle:"Please lower your volume"},

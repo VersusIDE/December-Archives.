@@ -1778,7 +1778,9 @@
 
   function initDnaHeart(el, id) {
 
-    const canvas = document.getElementById(`${id}-canvas`);
+    // Ciblé par classe : le labyrinthe du jour 4 utilise aussi
+    // l'identifiant `${id}-canvas`, il ne doit pas recevoir le cœur.
+    const canvas = el.querySelector(".dna-canvas");
 
     if (!canvas) {
       return;
