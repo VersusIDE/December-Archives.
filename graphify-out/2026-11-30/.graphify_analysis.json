@@ -380,12 +380,23 @@
       "degree": 14
     },
     {
-      "id": "scripts_companions_line",
-      "label": "line()",
+      "id": "scripts_companions_0",
+      "label": "0()",
       "degree": 13
     }
   ],
   "surprises": [
+    {
+      "source": "save()",
+      "target": "stars()",
+      "source_files": [
+        "scripts/games.js",
+        "scripts/companions.js"
+      ],
+      "confidence": "INFERRED",
+      "relation": "indirect_call",
+      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
+    },
     {
       "source": "Le c\u0153ur muet (The Mute Heart)",
       "target": "Fragile Ace of Hearts",
@@ -407,17 +418,6 @@
       "confidence": "INFERRED",
       "relation": "rationale_for",
       "why": "inferred connection - not explicitly stated in source; peripheral node `Dependency-Free Architecture` unexpectedly reaches hub `Vanilla JS Script Bundle`"
-    },
-    {
-      "source": "save()",
-      "target": "stars()",
-      "source_files": [
-        "scripts/games.js",
-        "scripts/companions.js"
-      ],
-      "confidence": "INFERRED",
-      "relation": "indirect_call",
-      "why": "inferred connection - not explicitly stated in source; bridges separate communities"
     },
     {
       "source": "Local Authorized MP3 Tracks",
