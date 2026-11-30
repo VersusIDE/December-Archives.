@@ -534,7 +534,7 @@
             </span>
             <span class="v-meet-invite-copy">
               <strong>V</strong>
-              <span>Il n'a rien sorti de la réserve, cette fois. Il t'attend, au milieu de l'archive.</span>
+              <span>Hey ${userName}! Bonne journée ?</span>
             </span>
           </div>
 
