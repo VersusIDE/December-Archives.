@@ -44,7 +44,7 @@
   };
 
   const CHEST_COUNT = 5;
-  const SIGNAL_WORD = "IL ATTENDAIT";
+  const SIGNAL_WORD = "TELESCOPE";
 
   // ------------------------------------------------------------
   // JOUR 1 — THE BEGINNING
@@ -363,8 +363,8 @@
     const out = document.getElementById(`${id}-out`);
     const answer = norm(SIGNAL_WORD);
     const hints = [
-      "Le message commence par « IL ».",
-      "Il finit par « AIT » et parle de quelqu'un qui n'a pas oublié."
+      "Le message commence par un appareil du quotidien.",
+      "Il sert à regarder quelque chose de bien précis."
     ];
     let hintIndex = 0;
 
@@ -387,7 +387,7 @@
       }
 
       if (value === answer) {
-        feedback("SIGNAL RESTAURÉ. « IL ATTENDAIT. »");
+        feedback("SIGNAL RESTAURÉ. « TÉLESCOPE. »");
         input.disabled = true;
         check.disabled = true;
 
@@ -396,13 +396,13 @@
         }
 
         window.ArchiveAudio?.sfx?.("success");
-        window.ArchiveV?.say("Il attendait. Tu as compris. C'est tout ce que je voulais savoir.");
+        window.ArchiveV?.say("Télescope ! Dang, si t'as vraiment trouvé ça toute seule, chapeau.");
         return;
       }
 
       feedback("TRADUCTION INSTABLE. CE N'EST PAS ENCORE ÇA.");
       window.ArchiveAudio?.sfx?.("error");
-      window.ArchiveV?.say("Il suffit d'une recherce google tu sais ?");
+      window.ArchiveV?.say("Il suffit d'une recherche google tu sais ?");
     };
 
     check.addEventListener("click", solve);
