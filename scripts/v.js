@@ -9,7 +9,7 @@
     3: "Elles ne fanent pas. En échange, elles ne sentent rien.",
     4: "Si tu tournes en rond, je te le dirai. Je vois tout, ici.",
     5: "Cinq coffres. Un jeton. 1 chance sur 5, le développeur sait pas créer de difficulté.",
-    6: "Ce poème a déjà été écrit il y a quelques années. Mais il te va bien, alors il est pour toi.",
+    6: "Un poème rien que pour toi ?? Je suis jaloux...",
     7: "Cette galaxie existe vraiment ? Moi aussi je veux connaitre la mienne ! Mais j'ai pas de date de naissance..",
     8: "La Lune ne montre qu'une face. tu crois qu'elle a ses raisons ?",
     9: "Pendant que tu lis ça, tu voyages déjà à 107 000 km/h grâce à la rotation de la Terre.",
